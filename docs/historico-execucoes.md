@@ -1,5 +1,46 @@
 # Histórico de execuções
 
+## Revisão e validação para commits locais — 01/12/2026
+
+Revisados os 27 arquivos pendentes do desenvolvimento de 18/11, partindo de `main` no commit `7ed439376796415fca5aca4f56e5e6162042501b`, com índice vazio. As 13 fontes registradas na execução final anterior conservaram seus SHA256; não houve alteração de produção ou testes nesta revisão. Foram conferidos diffs de produção, catálogo, testes, documentação e sete resumos derivados históricos, incluindo os hashes dos originais locais. Nenhuma alteração pendente foi descartada ou revertida.
+
+Executado somente o runner seguro em processo filho: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\testar.ps1`, sem alteração persistente de política. Execução [20261201-170922310-f390a44d](../evidencias/resumos/20261201-170922310-f390a44d.json), início **01/12/2026 17:09:22.310 −03:00**, classificação **MOCKADO**, resultado **99/99 aprovados**, zero falhos, pendentes ou ignorados. Produção preservada durante a execução; XML/JSON concordam em contagens e hash do XML. As fontes atuais conferem com o relatório. O aviso de falha de IO fictícia de PRJ-017 é esperado.
+
+Os originais XML/JSON permanecem intactos em pasta ignorada. A cópia derivada registra sanitização e hashes dos originais. **Commit de origem null**: a suíte testou fontes da cópia de trabalho antes dos commits locais; o HEAD observado não foi atribuído como origem da execução. A autorização atual permite commits locais organizados, sem push; a divisão revisada está em [versionamento de QA](versionamento-qa.md).
+
+Não foram executados instaladores, npm, atualizações, consultas WinGet reais, alterações de serviços ou comandos em projetos de alunos. Nenhuma consulta remota Git foi necessária nesta revisão; o estado atual do servidor não foi reconfirmado. As limitações de UI, contratos, UAC, reinício e instalações reais continuam as descritas abaixo.
+
+## Desenvolvimento de preparação sequencial — 18/11/2026
+
+Auditoria inicial: main limpa no commit `7ed439376796415fca5aca4f56e5e6162042501b`, igual à referência local origin/main. Duas consultas `git ls-remote origin refs/heads/main` nesta sessão falharam por conexão HTTPS indisponível. Não houve fetch, commit, push, instalação ou alteração persistente do Windows. A igualdade com a referência local não confirma o servidor atual.
+
+Arquitetura preservada: catálogo JSON e funções do instalador original, diagnóstico separado, QaProjeto e worker isolado. Acrescentados módulo de funções `fila.ps1` carregado por `-Fila`, menu `canivete.ps1`, diagnóstico opcional de versões/objetos, modo pasta/somente estrutura, MEL-001 e MEL-002. Servidores, métodos manuais e atualizações reais não são aplicados. GUI sem verificação funcional interrompe com pendência; versões de CLI não certificam todos os recursos.
+
+Todas as execuções da tabela são **MOCKADO** em PowerShell 5.1 / Pester 3.4 local. XML e JSON originais permanecem ignorados, sem edição; cópias derivadas revisadas registram hashes e proveniência. Nenhuma execução é atribuída ao commit auditado: fontes da cópia de trabalho, **commit de origem null**, identificadas por SHA256.
+
+| Execução / resumo derivado | Início São Paulo, 18/11/2026 | Resultado | Observação |
+| --- | --- | --- | --- |
+| [20261118-173902141-180c8702](../evidencias/resumos/20261118-173902141-180c8702.json) | 17:39:02 −03:00 | 90 casos, 85 aprovados, 5 falhos | DEF-011: assertions Pester 3 e módulos homônimos nos testes novos |
+| [20261118-174026646-87bc1623](../evidencias/resumos/20261118-174026646-87bc1623.json) | 17:40:26 −03:00 | 91/91 aprovados | Correção do harness e caso pasta/somente estrutura |
+| [20261118-174317425-87e4195f](../evidencias/resumos/20261118-174317425-87e4195f.json) | 17:43:17 −03:00 | 97/97 aprovados | Integração da fila em worker e diagnóstico opcional |
+| [20261118-174514026-83c1effb](../evidencias/resumos/20261118-174514026-83c1effb.json) | 17:45:14 −03:00 | 98/98 aprovados | Regressão de LASTEXITCODE ao voltar ao menu |
+| [20261118-174650375-fd85e6d0](../evidencias/resumos/20261118-174650375-fd85e6d0.json) | 17:46:50 −03:00 | 98/98 aprovados | Mensagens/ajuda e técnica do worker revisadas |
+| [20261118-174802926-781dd9f5](../evidencias/resumos/20261118-174802926-781dd9f5.json) | 17:48:02 −03:00 | **99/99 aprovados**, zero falhos, pendentes ou ignorados | Fontes finais; parser de metadados em inglês/português compatível com PS 5.1 |
+
+A última execução contém **43 QA + 30 PRJ + 26 FILA**. Produção preservada durante os testes; hashes das fontes finais conferidos contra o resumo. XML/JSON concordam em contagens e resultado. MEL-001: PRJ-017/025/026/027; MEL-002: PRJ-015/016/028/029. Os códigos de instalação, versões, metadados e confirmações da fila são falsos nos testes; não comprovam operações reais. O aviso de IO fictícia é esperado em PRJ-017.
+
+### Diagnóstico real limitado a leitura
+
+Registro [20261118-diagnostico-leitura](../evidencias/resumos/20261118-diagnostico-leitura.json), **REAL_CONTROLADO / COMPROVADO POR ARTEFATO**, separado da suíte. Executado `verificar.ps1 -Versoes -PassThru` em processo filho com política temporária de processo, sem alteração persistente. A primeira chamada direta foi bloqueada pela política; essa falha é observação da sessão, não diagnóstico aprovado nem relatório reconstruído.
+
+Git respondeu `2.56.0.windows.4`, VS Code `1.146.0`, Node `v26.13.1` e npm `11.20.0`. WinGet e Python foram somente localizados, sem versão/funcionalidade confirmada. Java, javac, Maven, TypeScript CLI, k6, Docker CLI, mysql e mongosh não foram localizados no PATH. Os aplicativos pesquisados (IntelliJ, Postman, Insomnia, Mockoon, componentes MySQL/MongoDB, Docker Desktop, JMeter e GitHub Desktop) não tiveram correspondência no Registro; nenhum serviço de banco correspondeu aos padrões. Isso não comprova ausência global. GitHub CLI, SQLite, DBeaver, Allure e módulo Pester não são inventariados por esse diagnóstico; não inferir seus estados. O uso de Pester local pelo runner comprova sua disponibilidade apenas para o QA desta sessão.
+
+Nenhum projeto do aluno foi consultado ou alterado. Playwright/Chromium permanecem referências históricas não reconfirmadas nesta leitura. O JSON original contém dados locais e permanece ignorado; a cópia derivada remove caminhos/fontes/observações e registra SHA256 do original e do script. Não houve instalação, atualização, início/configuração de serviços ou mudança de dados. O NETO-LAB não está declarado completamente preparado.
+
+### Validações reais pendentes
+
+Fila AUTOMATICO/INTERATIVO com pacotes reais, contratos/fontes, UAC, falhas de rede/permissão, reinício físico, GUI e compatibilidade de projetos: **NAO_EXECUTADO** nesta entrega. Bancos exigem avaliação de dados/backups e autorização específica, sem alteração automática. Maven/Mockoon e métodos manuais exigem planejamento próprio. A aplicação npm e os testes dos alunos não foram executados. O [guia do usuário](guia-usuario.md) documenta comandos, relatório no terminal e retomada por reconsulta.
+
 Datas desta entrega em America/Sao_Paulo (UTC−03:00). Ambiente informado pelo usuário: Windows 11 Pro e VS Code. Ambiente medido pelo runner: Windows PowerShell **5.1.26100.9818**, Pester **3.4.0**, processo **64 bits**, versão Windows retornada pelo runtime **10.0.26300.0**. O identificador do runtime não é uma nova confirmação da edição comercial do Windows.
 
 ## Antes da documentação versionada

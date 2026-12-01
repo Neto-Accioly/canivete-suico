@@ -1,0 +1,182 @@
+{
+    "registro":  "20261118-diagnostico-leitura",
+    "data":  "2026-11-18",
+    "tipo_execucao":  "REAL_CONTROLADO",
+    "grau_comprovacao":  "COMPROVADO_POR_ARTEFATO",
+    "escopo":  "Leitura de PATH, Registro e servicos; consultas de versao de executaveis conhecidos. Sem instalacao ou consulta de projetos dos alunos.",
+    "commit_origem":  null,
+    "script_sha256":  "C3BC52D97384C2962FDFAD378E3305E892D4C0BCE755FE7D2E3EFF199EEA8AB1",
+    "original_sha256":  "669912A392AC3BF4C54427EF12C696F1756A439B8D82EDE467CD85E72644F808",
+    "proveniencia":  "Copia derivada do JSON original local ignorado. Selecionados somente nome/categoria/status/versao; caminhos/fontes/observacoes omitidos. Original preservado.",
+    "resultados":  [
+                       {
+                           "Nome":  "Git",
+                           "Categoria":  "Terminal",
+                           "Status":  "ENCONTRADO",
+                           "Versao":  "git version 2.56.0.windows.4"
+                       },
+                       {
+                           "Nome":  "WinGet",
+                           "Categoria":  "Terminal",
+                           "Status":  "ENCONTRADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "VS Code",
+                           "Categoria":  "Terminal",
+                           "Status":  "ENCONTRADO",
+                           "Versao":  "1.146.0\n69047191fc427f2f92828279aae1d90d8eeda7ab\nx64"
+                       },
+                       {
+                           "Nome":  "Node.js",
+                           "Categoria":  "Terminal",
+                           "Status":  "ENCONTRADO",
+                           "Versao":  "v26.13.1"
+                       },
+                       {
+                           "Nome":  "npm",
+                           "Categoria":  "Terminal",
+                           "Status":  "ENCONTRADO",
+                           "Versao":  "11.20.0"
+                       },
+                       {
+                           "Nome":  "Java JDK/JRE",
+                           "Categoria":  "Terminal",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "Java Compiler",
+                           "Categoria":  "Terminal",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "Maven",
+                           "Categoria":  "Terminal",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "Python",
+                           "Categoria":  "Terminal",
+                           "Status":  "ENCONTRADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "TypeScript CLI",
+                           "Categoria":  "Terminal",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "k6",
+                           "Categoria":  "Terminal",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "Docker CLI",
+                           "Categoria":  "Terminal",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "MySQL CLI",
+                           "Categoria":  "Terminal",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "MongoDB Shell",
+                           "Categoria":  "Terminal",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "IntelliJ IDEA",
+                           "Categoria":  "Aplicativo",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "Postman",
+                           "Categoria":  "Aplicativo",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "Insomnia",
+                           "Categoria":  "Aplicativo",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "Mockoon",
+                           "Categoria":  "Aplicativo",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "MySQL Workbench",
+                           "Categoria":  "Aplicativo",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "MySQL Server",
+                           "Categoria":  "Aplicativo",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "MongoDB Server",
+                           "Categoria":  "Aplicativo",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "MongoDB Compass",
+                           "Categoria":  "Aplicativo",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "Docker Desktop",
+                           "Categoria":  "Aplicativo",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "JMeter",
+                           "Categoria":  "Aplicativo",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "GitHub Desktop",
+                           "Categoria":  "Aplicativo",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "Servicos de banco de dados",
+                           "Categoria":  "Servico",
+                           "Status":  "NAO LOCALIZADO",
+                           "Versao":  "-"
+                       },
+                       {
+                           "Nome":  "Projeto",
+                           "Categoria":  "Projeto",
+                           "Status":  "NAO INFORMADO",
+                           "Versao":  "-"
+                       }
+                   ],
+    "limites":  [
+                    "Ausencia no PATH/Registro nao comprova ausencia global",
+                    "WinGet e Python apenas localizados; versoes nao executadas",
+                    "Versao respondida nao comprova todos os recursos",
+                    "Primeira tentativa bloqueada pela politica: observacao da sessao, sem resultado de diagnostico",
+                    "Execucao concluida em processo filho com politica temporaria; nenhuma politica persistente alterada"
+                ]
+}

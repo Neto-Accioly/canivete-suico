@@ -28,14 +28,24 @@ Um relato é separado de reprodução. “Corrigido” exige regressão identifi
 - O runner seleciona Pester 3.4/4.x; execução comprovada somente em 3.4.0. Pester 5 exige migração explícita da suíte, não instalação automática.
 - A análise Maven do diagnóstico é textual. Os testes preservam essa semântica, sem prometer resolução completa de dependências.
 
-## Melhorias de usabilidade pendentes
+## Melhorias de usabilidade
 
-As solicitações abaixo decorrem da aplicação parcial relatada em 17/11/2026, registro REAL-20261117-CRIAR-PROJETO-APLICAR. São melhorias propostas, não falhas de preservação reproduzidas, correções implementadas ou testes aprovados.
+As solicitações abaixo decorrem da aplicação parcial relatada em 17/11/2026, registro REAL-20261117-CRIAR-PROJETO-APLICAR. Foram implementadas em 18/11/2026 e verificadas em regressão MOCKADO; não equivalem a nova aplicação real no projeto do aluno.
 
 | ID | Solicitação / motivação | Critério de aceite futuro | Estado |
 | --- | --- | --- | --- |
-| MEL-001 | Mostrar contagens de criados e preservados no resultado; o usuário confirmou seis presenças com Test-Path, mas não forneceu contagem emitida pelo recurso | Apresentar contagens e listas por ação: criados, já iguais, preservados por recusa e falhos. Não confundir presença posterior com criação feita nesta execução. Cobrir cancelamento, recusa parcial e repetição com testes mockados | PENDENTE — somente registrado |
-| MEL-002 | Tornar mais legível o diff individual de package.json, evitando ruído de reindentação | Mostrar mudanças com contexto e identificação de propriedades, especialmente scripts adicionados, preservando campos do aluno; manter aprovação individual obrigatória e conferir o conteúdo final proposto. Cobrir preservação e recusa em regressão mockada | PENDENTE — somente registrado |
+| MEL-001 | Mostrar contagens de criados e preservados no resultado; o usuário confirmou seis presenças com Test-Path, mas não forneceu contagem emitida pelo recurso | Contagens/listas independentes de criados, mantidos, preservados, substituídos, falhos e não executados, inclusive falha parcial | IMPLEMENTADO / regressão MOCKADO PRJ-017 e PRJ-025 a 027; sem validação real |
+| MEL-002 | Tornar mais legível o diff individual de package.json, evitando ruído de reindentação | Diff semântico por propriedade e conteúdo final completo antes da aprovação individual | IMPLEMENTADO / regressão MOCKADO PRJ-015/016 e PRJ-028/029; sem validação real |
+
+## Desenvolvimento de 18/11/2026
+
+| ID | Reprodução | Observado / correção | Regressão |
+| --- | --- | --- | --- |
+| DEF-011 | Execução 20261118-173902141-180c8702, 90 casos, cinco falhas em PRJ-025, FILA-003 e FILA-016 a 018 | Nos testes novos, Should Contain no Pester 3 procurava conteúdo de arquivo em vez de item de coleção; importações repetidas do módulo de verificação geravam módulos homônimos e impediam mocks. Trocadas as assertions por comparação de coleção e importação única | 91/91 na execução 20261118-174026646-87bc1623; casos preservados nas execuções ampliadas. Falhas originais não foram apagadas |
+
+Decisão preventiva de integração: o menu não deve herdar código nativo de uma consulta WinGet anterior depois de conclusão/cancelamento bem-sucedido. Saídas bem-sucedidas dos scripts normalizam LASTEXITCODE; FILA-025 injeta código fictício não zero no worker. Não é relato de falha real do menu no computador.
+
+Limites adicionais: o modo automático delega switches ao manifesto WinGet e não foi exercitado em instalação real; GUI sem verificador funcional permanece pendente e bloqueia continuação. Maven/Mockoon, módulos e dependências continuam fora da aplicação da fila; bancos/serviços e atualizações reais são bloqueados. Consultas de versão não certificam todos os recursos. Consultas Git remotas falharam por conexão nesta sessão, sem prova atual de sincronização com o servidor.
 
 ## Modelo de novo defeito ou melhoria
 

@@ -1,3 +1,46 @@
+﻿# Revisão autorizada para commits locais — 01/12/2026
+
+O usuário autorizou revisar o trabalho pendente, executar a suíte segura e criar commits locais organizados, preservando suas alterações, sem push ou instalações reais. Os 27 candidatos anteriores foram revisados; as 13 fontes conferiram com a execução de 18/11 e permaneceram intactas. O índice estava vazio. O novo resumo de 01/12 eleva o lote a 28 arquivos; as seções anteriores abaixo permanecem como histórico.
+
+Validação: `20261201-170922310-f390a44d`, **99/99 aprovados, MOCKADO**, PowerShell 5.1 / Pester 3.4 local. XML/JSON e hashes de fontes conferidos. A cópia derivada declara commit de origem null, pois a execução precede os commits locais. Os originais permanecem ignorados e não serão incluídos.
+
+Divisão revisada, com inclusão explícita de cada arquivo:
+
+1. **Funcionalidades (6 arquivos):** `config/ferramentas.json`, `scripts/canivete.ps1`, `scripts/criar-projeto.ps1`, `scripts/fila.ps1`, `scripts/instalar.ps1`, `scripts/verificar.ps1`. Fila, menu, diagnóstico opcional de versões e melhorias do criador constituem o lote de produção revisado.
+2. **QA (6 arquivos):** `scripts/testar.ps1`, `tests/CriarProjeto.Tests.ps1`, `tests/Fila.Tests.ps1`, `tests/Invoke-SafeScenario.ps1`, `tests/TestSupport.ps1`, `docs/plano-testes.md`. Regressões e barreiras correspondentes às funcionalidades, dependentes do primeiro lote.
+3. **Documentação/evidências (16 arquivos):** `README.md`, `docs/criar-projeto.md`, `docs/defeitos.md`, `docs/guia-usuario.md`, `docs/historico-execucoes.md`, `docs/qa.md`, `docs/versionamento-qa.md`, `evidencias/resumos/README.md` e os oito JSON abaixo:
+   - `evidencias/resumos/20261118-173902141-180c8702.json`
+   - `evidencias/resumos/20261118-174026646-87bc1623.json`
+   - `evidencias/resumos/20261118-174317425-87e4195f.json`
+   - `evidencias/resumos/20261118-174514026-83c1effb.json`
+   - `evidencias/resumos/20261118-174650375-fd85e6d0.json`
+   - `evidencias/resumos/20261118-174802926-781dd9f5.json`
+   - `evidencias/resumos/20261118-diagnostico-leitura.json`
+   - `evidencias/resumos/20261201-170922310-f390a44d.json`
+
+Revisar índice e diff de cada lote antes de confirmar seu commit. Não utilizar adição indiscriminada, force de ignorados ou inclusão de brutos. A execução falha histórica permanece falha e é versionada como evidência revisada de DEF-011, não como código aprovado. As cópias derivadas foram conferidas contra os originais e revisadas para dados pessoais, caminhos absolutos e padrões de credenciais.
+
+Somente documentação de revisão e o novo resumo foram acrescentados nesta etapa; nenhuma alteração anterior foi descartada. Nenhum push ou operação remota integra a autorização. Os commits locais não validam instalação real nem reconfirmam o estado do ambiente NETO-LAB.
+
+## Histórico das revisões anteriores
+
+# Revisão de versionamento — 18/11/2026
+
+Esta seção substitui a lista de candidatos de 17/11 para o trabalho atual. A seção antiga abaixo é histórica: suas afirmações de fontes inalteradas e MEL pendentes descrevem aquela revisão, não a entrega atual. Nenhum arquivo foi staged; nenhum commit ou push foi realizado nesta missão. A árvore inicial estava limpa, e os candidatos atuais foram produzidos nesta sessão.
+
+A execução final `20261118-174802926-781dd9f5` aprovou **99/99**, globalmente MOCKADO: 43 QA, 30 PRJ e 26 FILA. Os hashes das fontes atuais foram comparados ao resumo e XML/JSON foram conferidos. Commit de origem null; os SHA256 identificam fontes da cópia de trabalho. A leitura real do ambiente é evidência separada, não validação de instalação.
+
+Lista explícita para futura revisão/staging, sem adição indiscriminada:
+
+- Produção/configuração: `config/ferramentas.json`, `scripts/instalar.ps1`, `scripts/verificar.ps1`, `scripts/criar-projeto.ps1`, `scripts/fila.ps1`, `scripts/canivete.ps1`.
+- QA: `scripts/testar.ps1`, `tests/CriarProjeto.Tests.ps1`, `tests/Fila.Tests.ps1`, `tests/TestSupport.ps1`, `tests/Invoke-SafeScenario.ps1`.
+- Documentação: `README.md`, `docs/guia-usuario.md`, `docs/criar-projeto.md`, `docs/qa.md`, `docs/plano-testes.md`, `docs/defeitos.md`, `docs/historico-execucoes.md`, `docs/versionamento-qa.md`, `evidencias/resumos/README.md`.
+- Resumos derivados novos em `evidencias/resumos/`: `20261118-173902141-180c8702.json`, `20261118-174026646-87bc1623.json`, `20261118-174317425-87e4195f.json`, `20261118-174514026-83c1effb.json`, `20261118-174650375-fd85e6d0.json`, `20261118-174802926-781dd9f5.json`, `20261118-diagnostico-leitura.json`.
+
+Revisar a diferença exata e cada candidato novo; conferir `git diff --check` e os hashes do resumo final antes de preparar commits locais. Não incluir brutos, projeto do aluno, arquivos ignorados ou alterações alheias. Os resumos derivados foram revisados para caminhos absolutos, usuário e hostname; não levam stacktraces nem mensagens de erro de testes. As cópias originais XML/JSON foram preservadas e permanecem ignoradas. Sem push autorizado; sincronização com servidor não confirmada por indisponibilidade de conexão.
+
+## Revisão histórica de 17/11/2026
+
 # Preparação para versionamento da Estrutura Básica Comentada
 
 Revisão de 17/11/2026. Nenhum commit, push, instalação ou alteração de produção foi executado nesta preparação. Somente este guia foi atualizado; os candidatos abaixo não foram adicionados ao índice.

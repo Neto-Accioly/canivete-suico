@@ -1,5 +1,11 @@
 # Resumos revisados
 
+`20261201-170922310-f390a44d.json` registra a nova validação para commits locais: **99/99 aprovados, MOCKADO**, fontes da cópia de trabalho com SHA256 conferido e commit de origem null. XML/JSON originais permanecem inalterados e ignorados; somente a cópia derivada revisada é candidata a versionamento. Não houve instalação real.
+
+Atualização de 18/11/2026: seis resumos derivados da suíte documentam a tentativa inicial com cinco falhas do harness e as execuções ampliadas seguintes. A última, `20261118-174802926-781dd9f5`, aprovou 99/99 casos MOCKADO. Cada cópia registra hashes dos originais e commit de origem null. Os JSON/XML originais permanecem locais, ignorados e inalterados. Os resultados históricos de 43/67 testes abaixo não são reclassificados nem transferidos a fontes novas.
+
+`20261118-diagnostico-leitura.json` é REAL_CONTROLADO / COMPROVADO POR ARTEFATO limitado a leitura de PATH/Registro/serviços e consultas opcionais de versão. É cópia derivada que remove caminhos, fontes e observações; contém o hash do original local. Não contém instalação, consulta de projetos dos alunos ou validação de WinGet funcional. Não integra as contagens da suíte.
+
 Somente JSON sanitizado após revisão manual. O runner não publica nem copia resultados automaticamente para esta pasta.
 
 Antes de copiar: remover caminhos absolutos, usuário, hostname, PATH, tokens e detalhes de erro sensíveis; manter data/ambiente mínimo, contagens, IDs dos casos e hashes. Não alterar os resultados reais. Para execuções falhas, preservar o estado falho e vincular a execução posterior que validou a correção.

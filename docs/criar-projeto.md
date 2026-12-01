@@ -78,4 +78,8 @@ Saída `0`: simulação, conclusão ou cancelamento explícito; `1`: erro de lei
 
 A criação parcial autorizada tem um relato do usuário, sem comprovação independente de conteúdo ou hashes antes/depois. Instalação npm real, substituição aprovada, restauração pós-falha, concorrência, todos os discos/antivírus e versões futuras continuam sem validação real. Junctions e casos ambíguos são bloqueados de forma conservadora. O caminho de substituição não elimina toda corrida concorrente; não editar arquivos em paralelo durante futura aplicação.
 
-Melhorias registradas, sem alteração de código: **MEL-001**, contagens claras de criados/preservados, e **MEL-002**, diff legível de package.json. Consulte o [registro de melhorias](defeitos.md).
+Atualização de 18/11/2026: **MEL-001** implementa listas e contagens de criados, mantidos, preservados por recusa, substituídos, falhos e não executados. Simulação/cancelamento não contam propostas como criação; falha de escrita interrompe e retorna o relatório parcial. **MEL-002** apresenta diferenças semânticas por propriedade JSON (ignorando reindentação/reordenação de objetos no resumo) e exibe o texto final completo antes da aprovação individual. Regressões PRJ-025 a 029; resultados vinculados aos hashes no histórico.
+
+`-Tipo pasta` planeja/cria somente a pasta final, com frase `CRIAR PASTA <nome>`; pasta existente é mantida e nenhum arquivo é gerado. Para `playwright-typescript`, `-SomenteEstrutura` omite a etapa npm inclusive sua solicitação, sem mudar as autorizações dos arquivos. PRJ-030 cobre os dois modos. O menu usa somente estrutura como escolha padrão.
+
+O trecho anterior que descreve diff de linhas continua válido para arquivos de texto comuns. O diff JSON não substitui a revisão do texto final nem elimina alterações de formatação no arquivo eventualmente autorizado.

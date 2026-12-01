@@ -1,5 +1,15 @@
 # QA do NETO-LAB
 
+## Atualização de desenvolvimento — 18/11/2026
+
+Além das camadas históricas descritas abaixo, `scripts/fila.ps1` reúne política, ordenação, revalidação, comandos WinGet e verificações da fila. É carregado pelo instalador somente com `-Fila`; o caminho legado do Node é preservado. `scripts/canivete.ps1` apresenta o menu. O catálogo concentra seleção e ordem; servidores e operações fora do WinGet não são aplicados pela fila.
+
+O runner inclui `tests/Fila.Tests.ps1` e protege por SHA256 também fila e menu. `TestSupport.ps1` bloqueia instalação, metadados, versões e confirmação da fila, além das barreiras originais. O worker remove explicitamente o dot-source da fila original e injeta somente funções instrumentadas antes dos mocks. Mudança nesse ponto de carregamento falha fechada. As chamadas de instalação permanecem falsas inclusive nos cenários de aplicação.
+
+PRJ-025 a 030 cobrem contagens, diff e modos pasta/somente estrutura. FILA cobre sequência, modos, falhas, retomada por reconsulta, reinício, bloqueios e diagnóstico opcional de versões. As contagens anteriores de 43/67 casos abaixo são históricas; consultar as novas execuções no histórico para o total vigente. A classificação global continua MOCKADO. A leitura real de diagnóstico é um registro REAL_CONTROLADO separado, sem instalar ou consultar o projeto do aluno.
+
+O aviso “Falha de IO fictícia” emitido por PRJ-017 é esperado no cenário de falha; não representa escrita real nem falha do runner. Confirmar o resultado no JSON/XML, não pelo aviso isolado. Confirmações físicas do menu, UI, UAC, termos e instalações reais continuam sem validação independente.
+
 Esta documentação descreve o estado atual do projeto e como testá-lo sem instalar programas. O diagnóstico `verificar.ps1` é de leitura. O `instalar.ps1` simula por padrão e tem uma aplicação real restrita ao Node.js LTS; essa aplicação **não faz parte dos testes reais do ambiente**.
 
 ## Comece aqui
