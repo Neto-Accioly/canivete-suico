@@ -1,4 +1,5 @@
-﻿param([string]$Projeto = '')
+﻿[CmdletBinding()]
+param([string]$Projeto = '', [switch]$Versoes, [switch]$PassThru)
 
 # Coletores retornam objetos; somente Show-Diagnostico escreve na tela.
 function New-Resultado {
@@ -36,7 +37,13 @@ $comandos = @(
     foreach ($item in $comandos) {
         try {
             $cmd = Get-Command -Name $item.Cmd -CommandType Application -ErrorAction Stop | Select-Object -First 1
-            New-Resultado -Nome $item.Nome -Categoria 'Terminal' -Status 'ENCONTRADO' -Caminho $cmd.Source -Fonte 'Get-Command' -Observacao 'Comando localizado; versao e funcionamento nao verificados.'
+            $version='-'; $note='Comando localizado; versao e funcionamento nao verificados.'
+            if ($Versoes -and $item.Cmd -in @('git','node','npm.cmd','java','javac','mvn.cmd','k6','mongosh','code.cmd')) {
+                $v=Invoke-VersaoDiagnostico $cmd.Source $item.Cmd
+                $version=$v.Versao
+                $note=if ($v.Valida) { 'Consulta de versao respondeu; nao valida todos os recursos da ferramenta.' } else { 'Versao/funcionamento inconclusivos; nao reinstalar automaticamente.' }
+            }
+            New-Resultado -Nome $item.Nome -Categoria 'Terminal' -Status 'ENCONTRADO' -Versao $version -Caminho $cmd.Source -Fonte 'Get-Command' -Observacao $note
         }
         catch [System.Management.Automation.CommandNotFoundException] {
             New-Resultado -Nome $item.Nome -Categoria 'Terminal' -Status 'NAO LOCALIZADO' -Fonte 'Get-Command' -Observacao 'Comando ausente do PATH consultado.'
@@ -45,6 +52,22 @@ $comandos = @(
             New-Resultado -Nome $item.Nome -Categoria 'Terminal' -Status 'ERRO NA CONSULTA' -Fonte 'Get-Command' -Observacao $_.Exception.Message
         }
     }
+}
+
+function Invoke-VersaoDiagnostico {
+    param([string]$Caminho, [string]$Comando)
+    if ($Comando -notin @('git','node','npm.cmd','java','javac','mvn.cmd','k6','mongosh','code.cmd')) { throw 'Consulta nao autorizada.' }
+    try {
+        if ($Caminho -match '(?i)[\\/]WindowsApps[\\/]') { throw 'Alias nao validado.' }
+        $file=Get-Item -LiteralPath $Caminho -ErrorAction Stop
+        if (($file.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'Link nao validado.' }
+        $arg=if ($Comando -in @('java','javac','mvn.cmd')) {'-version'} else {'--version'}
+        $output=@(& $Caminho $arg 2>&1)
+        $code=$LASTEXITCODE
+        $text=($output -join "`n").Trim()
+        [PSCustomObject]@{Valida=($code -eq 0 -and $text -match '\d+\.\d+');Versao=$text}
+    }
+    catch { [PSCustomObject]@{Valida=$false;Versao='-'} }
 }
 
 function Get-AplicativosInstalados {
@@ -201,4 +224,4 @@ $resultados = @(
     Get-ServicosBanco
     Get-DependenciasProjeto -CaminhoProjeto $Projeto
 )
-Show-Diagnostico -Resultados $resultados
+if ($PassThru) { $resultados } else { Show-Diagnostico -Resultados $resultados }

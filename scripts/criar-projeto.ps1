@@ -13,10 +13,11 @@ Saidas: 0 simulacao/conclusao/cancelamento; 1 falha; 2 revisao/pendencia.
 #>
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory = $true)][ValidateSet('playwright-typescript')][string]$Tipo,
+    [Parameter(Mandatory = $true)][ValidateSet('playwright-typescript','pasta')][string]$Tipo,
     [Parameter(Mandatory = $true)][string]$Nome,
     [Parameter(Mandatory = $true)][string]$Destino,
-    [switch]$Aplicar
+    [switch]$Aplicar,
+    [switch]$SomenteEstrutura
 )
 
 function Assert-RotaProjeto {
@@ -264,6 +265,12 @@ function Confirm-AcaoProjeto {
 function Show-DiffProjeto {
     param($Item)
     Write-Host "Diff individual: $($Item.Relativo) | - atual / + proposto"
+    if ($Item.Relativo -eq 'package.json') {
+        foreach ($line in @(Get-DiffJsonProjeto ($Item.Antes | ConvertFrom-Json) ($Item.Depois | ConvertFrom-Json))) { Write-Host $line }
+        Write-Host 'Conteudo final proposto (inclui formatacao):'
+        Write-Host $Item.Depois
+        return
+    }
     $old = @($Item.Antes -split '\r?\n')
     $new = @($Item.Depois -split '\r?\n')
     for ($i=0; $i -lt [Math]::Max($old.Count,$new.Count); $i++) {
@@ -271,6 +278,32 @@ function Show-DiffProjeto {
         if ($i -lt $old.Count) { Write-Host "- $($i+1): $($old[$i])" }
         if ($i -lt $new.Count) { Write-Host "+ $($i+1): $($new[$i])" }
     }
+}
+
+function Get-DiffJsonProjeto {
+    param($Antes, $Depois, [string]$Contexto = '$')
+    if ($Antes -is [PSCustomObject] -and $Depois -is [PSCustomObject]) {
+        $names = @(@($Antes.PSObject.Properties.Name) + @($Depois.PSObject.Properties.Name) | Select-Object -Unique)
+        foreach ($name in $names) {
+            $old = $Antes.PSObject.Properties[$name]; $new = $Depois.PSObject.Properties[$name]
+            $path = $Contexto + '[' + (ConvertTo-Json -InputObject $name -Compress) + ']'
+            if (-not $old) { '+ ' + $path + ' = ' + (ConvertTo-Json -InputObject $new.Value -Depth 64 -Compress) }
+            elseif (-not $new) { '- ' + $path + ' = ' + (ConvertTo-Json -InputObject $old.Value -Depth 64 -Compress) }
+            else { Get-DiffJsonProjeto $old.Value $new.Value $path }
+        }
+    }
+    else {
+        $oldText = ConvertTo-Json -InputObject $Antes -Depth 64 -Compress
+        $newText = ConvertTo-Json -InputObject $Depois -Depth 64 -Compress
+        if ($oldText -cne $newText) { "- $Contexto = $oldText"; "+ $Contexto = $newText" }
+    }
+}
+
+function New-ResultadoProjeto {
+    param([string]$Status, [int]$Codigo, $Acoes)
+    $counts = [ordered]@{}
+    foreach ($name in @('Criados','Preservados','Mantidos','Substituidos','Falhos','NaoExecutados')) { $counts[$name] = @($Acoes.$name).Count }
+    [PSCustomObject]@{ Status=$Status; Codigo=$Codigo; Contagens=[PSCustomObject]$counts; Arquivos=[PSCustomObject]$Acoes }
 }
 
 function New-PastaProjeto {
@@ -324,44 +357,79 @@ function Invoke-DependenciasProjeto {
 }
 
 function Invoke-PreparacaoProjeto {
-    param($Plano, [bool]$Autorizado = $false)
-    if (-not $Autorizado) { return [PSCustomObject]@{Status='SIMULACAO';Codigo=0} }
+    param($Plano, [bool]$Autorizado = $false, [bool]$SomenteEstrutura = $false)
+    $acoes = [ordered]@{Criados=@();Preservados=@();Mantidos=@($Plano.Itens | Where-Object Acao -eq 'MANTER' | ForEach-Object Relativo);Substituidos=@();Falhos=@();NaoExecutados=@($Plano.Itens | Where-Object Acao -ne 'MANTER' | ForEach-Object Relativo)}
+    if (-not $Autorizado) { return New-ResultadoProjeto 'SIMULACAO' 0 $acoes }
     $changes = @($Plano.Itens | Where-Object Acao -ne 'MANTER')
-    if ($changes.Count -and -not (Confirm-AcaoProjeto "CRIAR ESTRUTURA $($Plano.Nome)")) { return [PSCustomObject]@{Status='CANCELADO';Codigo=0} }
+    if ($changes.Count -and -not (Confirm-AcaoProjeto "CRIAR ESTRUTURA $($Plano.Nome)")) { return New-ResultadoProjeto 'CANCELADO' 0 $acoes }
     $preserved = $false
     foreach ($item in $changes) {
+        try {
         Assert-RotaProjeto $Plano.Raiz $item.Caminho
         if ($item.Acao -eq 'REVISAR') {
             Show-DiffProjeto $item
-            if (-not (Confirm-AcaoProjeto "SUBSTITUIR $($item.Relativo)")) { $preserved=$true; continue }
+            if (-not (Confirm-AcaoProjeto "SUBSTITUIR $($item.Relativo)")) {
+                $preserved=$true; $acoes.Preservados += $item.Relativo
+                $acoes.NaoExecutados = @($acoes.NaoExecutados | Where-Object { $_ -cne $item.Relativo }); continue
+            }
         }
         New-PastaProjeto $Plano.Raiz ([IO.Path]::GetDirectoryName($item.Caminho))
         Write-ArquivoProjeto $Plano.Raiz $item
+        $key = if ($item.Acao -eq 'CRIAR') { 'Criados' } else { 'Substituidos' }
+        $acoes[$key] += $item.Relativo
+        $acoes.NaoExecutados = @($acoes.NaoExecutados | Where-Object { $_ -cne $item.Relativo })
+        }
+        catch {
+            $acoes.Falhos += $item.Relativo
+            $acoes.NaoExecutados = @($acoes.NaoExecutados | Where-Object { $_ -cne $item.Relativo })
+            Write-Warning "Falha em $($item.Relativo): $($_.Exception.Message)"
+            return New-ResultadoProjeto 'FALHA_ARQUIVO; DEPENDENCIAS_NAO_EXECUTADAS' 1 $acoes
+        }
     }
-    if ($preserved) { return [PSCustomObject]@{Status='ARQUIVOS_PRESERVADOS; DEPENDENCIAS_NAO_EXECUTADAS';Codigo=2} }
+    if ($preserved) { return New-ResultadoProjeto 'ARQUIVOS_PRESERVADOS; DEPENDENCIAS_NAO_EXECUTADAS' 2 $acoes }
+    if ($SomenteEstrutura) { return New-ResultadoProjeto 'ESTRUTURA_PRONTA; DEPENDENCIAS_NAO_SOLICITADAS' 0 $acoes }
     $missing = @(Get-DependenciasProjeto $Plano.Raiz | Where-Object { -not $_.Instalada })
-    if (-not $missing.Count) { return [PSCustomObject]@{Status='ESTRUTURA_PRONTA; DEPENDENCIAS_JA_PRESENTES';Codigo=0} }
+    if (-not $missing.Count) { return New-ResultadoProjeto 'ESTRUTURA_PRONTA; DEPENDENCIAS_JA_PRESENTES' 0 $acoes }
     $Plano.Ambiente = Get-AmbienteProjeto
-    if (-not $Plano.Ambiente.PodeInstalar) { return [PSCustomObject]@{Status='ESTRUTURA_PRONTA; NODE_NPM_EXIGEM_REVISAO';Codigo=2} }
+    if (-not $Plano.Ambiente.PodeInstalar) { return New-ResultadoProjeto 'ESTRUTURA_PRONTA; NODE_NPM_EXIGEM_REVISAO' 2 $acoes }
     $argsNpm = @(Get-ArgumentosNpmProjeto $missing)
     Write-Host "Etapa separada: npm.cmd $($argsNpm -join ' ')"
     Write-Host 'npm pode modificar package.json, package-lock.json e node_modules. Versoes declaradas serao preservadas; browsers nao serao instalados.'
-    if (-not (Confirm-AcaoProjeto "INSTALAR DEPENDENCIAS $($Plano.Nome)")) { return [PSCustomObject]@{Status='ESTRUTURA_PRONTA; DEPENDENCIAS_CANCELADAS';Codigo=0} }
+    if (-not (Confirm-AcaoProjeto "INSTALAR DEPENDENCIAS $($Plano.Nome)")) { return New-ResultadoProjeto 'ESTRUTURA_PRONTA; DEPENDENCIAS_CANCELADAS' 0 $acoes }
     $missing = @(Get-DependenciasProjeto $Plano.Raiz | Where-Object { -not $_.Instalada })
     if ($missing.Count) {
         $code = Invoke-DependenciasProjeto $Plano $missing
-        if ($code -ne 0) { return [PSCustomObject]@{Status="FALHA_NPM ($code); SEM_REPETICAO_OU_LIMPEZA_AUTOMATICA";Codigo=1} }
-        if (@(Get-DependenciasProjeto $Plano.Raiz | Where-Object { -not $_.Instalada }).Count) { return [PSCustomObject]@{Status='DEPENDENCIAS_VERIFICACAO_PENDENTE';Codigo=2} }
+        if ($code -ne 0) { return (New-ResultadoProjeto "FALHA_NPM ($code); SEM_REPETICAO_OU_LIMPEZA_AUTOMATICA" 1 $acoes) }
+        if (@(Get-DependenciasProjeto $Plano.Raiz | Where-Object { -not $_.Instalada }).Count) { return New-ResultadoProjeto 'DEPENDENCIAS_VERIFICACAO_PENDENTE' 2 $acoes }
     }
-    [PSCustomObject]@{Status='ESTRUTURA_PRONTA';Codigo=0}
+    return New-ResultadoProjeto 'ESTRUTURA_PRONTA' 0 $acoes
+}
+
+function Invoke-PastaProjeto {
+    param([string]$Nome, [string]$Destino, [bool]$Autorizado=$false)
+    $root=Resolve-RaizProjeto $Nome $Destino
+    if (Test-Path -LiteralPath $root -PathType Container) { return [PSCustomObject]@{Status='PASTA_MANTIDA';Codigo=0;Raiz=$root} }
+    if (-not $Autorizado) { return [PSCustomObject]@{Status='SIMULACAO_PASTA';Codigo=0;Raiz=$root} }
+    if (-not (Confirm-AcaoProjeto "CRIAR PASTA $Nome")) { return [PSCustomObject]@{Status='CANCELADO';Codigo=0;Raiz=$root} }
+    New-PastaProjeto $root $root
+    [PSCustomObject]@{Status='PASTA_CRIADA';Codigo=0;Raiz=$root}
 }
 
 try {
+    if ($Tipo -eq 'pasta') {
+        $resultado=Invoke-PastaProjeto $Nome $Destino -Autorizado:$Aplicar
+        $resultado | Format-List | Out-Host
+        $global:LASTEXITCODE=0
+        return
+    }
     $plano = Get-PlanoProjeto -Nome $Nome -Destino $Destino
     Show-PlanoProjeto $plano
-    $resultado = Invoke-PreparacaoProjeto $plano -Autorizado:$Aplicar
+    $resultado = Invoke-PreparacaoProjeto $plano -Autorizado:$Aplicar -SomenteEstrutura:$SomenteEstrutura
     Write-Host "Resultado: $($resultado.Status)"
+    $resultado.Contagens | Format-List | Out-Host
+    $resultado.Arquivos | Format-List | Out-Host
     if ($resultado.Codigo -ne 0) { exit $resultado.Codigo }
+    $global:LASTEXITCODE=0
 }
 catch {
     Write-Error "Preparacao interrompida: $($_.Exception.Message). Nao ha rollback ou exclusao automatica de arquivos do projeto." -ErrorAction Continue

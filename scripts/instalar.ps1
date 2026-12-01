@@ -1,11 +1,13 @@
 #requires -Version 5.1
 <#
 .SYNOPSIS
-Gera um plano em simulacao por padrao; aplicacao opcional somente de Node.js LTS ausente.
+Planeja ferramentas; -Fila habilita preparacao sequencial com confirmacoes.
 .EXAMPLE
 .\scripts\instalar.ps1 -Todas
 .EXAMPLE
 .\scripts\instalar.ps1 -Perfil apis-bancos
+.EXAMPLE
+.\scripts\instalar.ps1 -Fila -Perfil essencial -Modo AUTOMATICO
 .EXAMPLE
 .\scripts\instalar.ps1 -Ferramentas 'Node.js LTS' -Aplicar
 .EXAMPLE
@@ -26,6 +28,11 @@ Detectar uma instalacao nao comprova funcionamento nem versao atualizada.
 -Aplicar exige selecao exclusiva de OpenJS.NodeJS.LTS, ausencia confirmada
 no escopo consultado e confirmacao digitada em console interativo.
 Nao implementa upgrades reais. Nao eleva permissoes nem aceita contratos.
+As duas linhas anteriores descrevem o modo legado sem -Fila. Com -Fila,
+AUTOMATICO/INTERATIVO usam politica revisada, versao exata, revalidacao e
+confirmacao individual que inclui os termos do pacote. Termos da fonte
+nao sao aceitos automaticamente. Falha/pendencia interrompe a fila.
+Consulte docs/guia-usuario.md antes de solicitar qualquer aplicacao real.
 Saida: 0 simulacao/sucesso/cancelamento, 1 bloqueio/falha, 2 verificacao pendente.
 #>
 [CmdletBinding()]
@@ -38,7 +45,9 @@ param(
     [ValidateNotNullOrEmpty()]
     [string]$Perfil,
 
-    [switch]$Aplicar
+    [switch]$Aplicar,
+    [switch]$Fila,
+    [ValidateSet('AUTOMATICO','INTERATIVO')][string]$Modo = 'AUTOMATICO'
 )
 
 function Read-Catalogo {
@@ -713,7 +722,7 @@ try {
         throw "Parametros incompativeis: -$($modos -join ', -'). Use apenas um entre -Perfil, -Todas e -Ferramentas."
     }
     $catalogo = Read-Catalogo
-    $modoExecucao = if ($Aplicar) { 'aplicacao restrita solicitada; exige confirmacao' } else { 'simulacao' }
+    $modoExecucao = if ($Aplicar -and $Fila) { "fila $Modo solicitada; exige confirmacoes individuais" } elseif ($Aplicar) { 'aplicacao restrita solicitada; exige confirmacao' } else { 'simulacao' }
     Write-Host "NETO-LAB - Catalogo de ferramentas ($modoExecucao)" -ForegroundColor Cyan
     if ($PSBoundParameters.ContainsKey('Perfil')) {
         $selecionadas = @(Select-Perfil -Catalogo $catalogo -Nome $Perfil)
@@ -727,11 +736,21 @@ try {
     }
     if ($selecionadas.Count -eq 0) { Write-Host 'Simulacao cancelada, sem alteracoes.'; return }
     Write-Host "Perfil: $perfilExibido | Ferramentas selecionadas: $($selecionadas.Count)"
-    if ($Aplicar) { Assert-SelecaoAplicacao $selecionadas }
+    if ($PSBoundParameters.ContainsKey('Modo') -and -not $Fila) { throw '-Modo exige -Fila.' }
+    if ($Aplicar -and -not $Fila) { Assert-SelecaoAplicacao $selecionadas }
     $consulta = Get-RegistrosInstalacao
     $winget = @{ Disponivel = $false; Motivo = 'Nenhuma ferramenta selecionada usa WinGet.' }
     if (@($selecionadas | Where-Object { $_.metodo_instalacao -eq 'winget' -and $_.winget_id }).Count) {
         $winget = Get-ConsultaWinGet
+    }
+    if ($Fila) {
+        . (Join-Path $PSScriptRoot 'fila.ps1')
+        $resultado = Invoke-FilaPreparacao $selecionadas $winget $Modo -Autorizado:$Aplicar
+        $resultado.Ferramentas | Format-Table -AutoSize -Wrap | Out-Host
+        Write-Host 'Para retomar, repita a selecao: o estado sera consultado novamente, sem confiar em logs anteriores.'
+        if ($resultado.Codigo -ne 0) { exit $resultado.Codigo }
+        $global:LASTEXITCODE=0
+        return
     }
     $planos = @(Show-Plano -Itens $selecionadas -Consulta $consulta -WinGet $winget -PrepararAplicacao:$Aplicar)
     if ($Aplicar) {
@@ -739,6 +758,7 @@ try {
         Write-Host "Resultado: $($resultado.Status) - $($resultado.Detalhe)"
         if ($resultado.CodigoSaida -ne 0) { exit $resultado.CodigoSaida }
     }
+    $global:LASTEXITCODE=0
 }
 catch {
     Write-Error "Nao foi possivel concluir a operacao: $($_.Exception.Message)" -ErrorAction Continue
