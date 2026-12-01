@@ -4,7 +4,8 @@ param(
     [Parameter(Mandatory = $true)]
     [ValidateSet('single', 'multiple', 'array', 'all', 'essencial', 'apis-bancos', 'avancado',
         'invalid-profile', 'invalid-tool', 'conflict', 'interactive', 'apply-success',
-        'apply-cancel', 'apply-failure', 'apply-pending', 'apply-inconclusive', 'apply-existing', 'apply-mixed')]
+        'apply-cancel', 'apply-failure', 'apply-pending', 'apply-inconclusive', 'apply-existing', 'apply-mixed',
+        'fila-sim', 'fila-apply', 'fila-cancel')]
     [string]$Scenario
 )
 $ErrorActionPreference = 'Stop'
@@ -16,6 +17,11 @@ $script:QAScenario = $Scenario
 $script:QAInstallCalls = 0
 $script:QAConfirmCalls = 0
 $safe = Get-QASafeSource $path
+$loadFila = ". (Join-Path `$PSScriptRoot 'fila.ps1')"
+if (-not $safe.Contains($loadFila)) { throw 'Carregamento da fila mudou; revisar instrumentacao.' }
+# Nunca carregar o arquivo original pelo dot-source dentro do worker.
+$safe = $safe.Replace($loadFila, '# Fila segura carregada em memoria pelo worker')
+$filaSafe = Get-QASafeSource (Join-Path $repo 'scripts\fila.ps1') -FunctionsOnly
 $tokens = $null
 $errors = $null
 $ast = [Management.Automation.Language.Parser]::ParseInput($safe, [ref]$tokens, [ref]$errors)
@@ -30,6 +36,7 @@ function Get-RegistrosInstalacao { [PSCustomObject]@{Registros=@();Falhas=@()} }
 function Get-EvidenciasArquivos { }
 function Get-IndiciosNode { }
 function Get-ConsultaWinGet {
+    $global:LASTEXITCODE=-1978335212
     @{Disponivel=$true;Caminho='QA_NUNCA_EXECUTAR';Atualizacoes=[PSCustomObject]@{Codigo=0;Erro='';Linhas=@('Name Id Version Available','-------------------------','Outro Outro.Produto 1.0 2.0')}}
 }
 function Invoke-ConsultaWinGet {
@@ -59,8 +66,24 @@ function Get-VerificacaoNode {
         WinGet=[PSCustomObject]@{Codigo=0;Erro=''};Linhas=@()
     }
 }
+function Confirm-AcaoFila {
+    param($Frase)
+    $script:QAConfirmCalls++
+    return $script:QAScenario -ne 'fila-cancel'
+}
+function Invoke-MetadadosFila {
+    param($CaminhoWinGet,$Id)
+    [PSCustomObject]@{Codigo=0;Versao='1.2.3';Texto='Termos ficticios 1.2.3'}
+}
+function Invoke-PacoteFila {
+    param($CaminhoWinGet,$Argumentos)
+    $script:QAInstallCalls++
+    Write-Host 'QA_INSTALACAO_FALSA'
+    [PSCustomObject]@{Codigo=0;Erro=''}
+}
+function Get-VerificacaoFila { param($Item,$WinGet) $true }
 '@
-$safe = $safe.Substring(0, $offset) + $mocks + "`n" + $safe.Substring($offset)
+$safe = $safe.Substring(0, $offset) + $filaSafe + "`n" + $mocks + "`n" + $safe.Substring($offset)
 $arguments = @{}
 switch ($Scenario) {
     'single' { $arguments.Ferramentas = 'Git' }
@@ -72,8 +95,13 @@ switch ($Scenario) {
     'invalid-tool' { $arguments.Ferramentas = 'FerramentaInexistente' }
     'conflict' { $arguments.Perfil = 'essencial'; $arguments.Todas = $true }
     'interactive' { }
+    { $_ -in @('fila-sim','fila-apply','fila-cancel') } {
+        $arguments.Ferramentas='Git, VS Code'; $arguments.Fila=$true
+        $arguments.Aplicar=$Scenario -ne 'fila-sim'
+    }
     default { $arguments.Ferramentas = 'Node.js LTS'; $arguments.Aplicar = $true }
 }
 if ($Scenario -eq 'apply-mixed') { $arguments.Ferramentas = 'Node.js LTS, Git' }
 & ([scriptblock]::Create($safe)) @arguments
 Write-Host "QA_CONTADORES: instalar=$script:QAInstallCalls; confirmar=$script:QAConfirmCalls"
+Write-Host "QA_ULTIMO_CODIGO: $LASTEXITCODE"

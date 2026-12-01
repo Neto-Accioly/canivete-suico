@@ -123,3 +123,44 @@ Os cenários MAN abaixo não integram os testes `MOCKADO`. O registro de WinGet 
 | RC-001 | Conforme relato: sessão existente após instalação direta; ambiente não reproduzido | Comparar inventário, chamadas completas e chamadas curtas antes/depois de atualizar somente o PATH da sessão | Distinguir instalação funcional de descoberta de comandos | REAL_CONTROLADO / RELATADO em 17/11/2026: Node 26.13.1 e npm 11.20.0; sem log bruto e sem código de saída numérico. Ver histórico |
 
 Critério de saída: suíte sem falhas/pendências/ignorados, hashes de produção preservados, evidência vinculada ao hash testado e defeitos/limitações registrados. “Todos passaram” não transforma MAN-003 em cenário realizado.
+
+## Extensão de preparação sequencial e usabilidade — 18/11/2026
+
+Os casos abaixo são globalmente MOCKADO. FILA combina funções isoladas, mocks e leitura controlada; FILA-019 usa PROCESSO_FILHO_INSTRUMENTADO. PRJ-025 a 030 usam mocks e fixtures temporárias. Não há instalação real nem aceite físico de contratos. A suíte anterior e seus resultados continuam históricos.
+
+| ID | Cenário | Resultado esperado |
+| --- | --- | --- |
+| PRJ-025 | MEL-001: criação, substituição, igualdade e recusa parcial | Contagens e listas independentes; zero npm após recusa |
+| PRJ-026 | Cancelamento antes da estrutura | Zero criados/preservados; propostas não executadas |
+| PRJ-027 | Repetição de estrutura igual | Mantidos, sem escrita ou contagem fictícia de criação |
+| PRJ-028 | MEL-002: JSON reordenado/reindentado e script adicionado | Ignorar formatação no resumo semântico; caminho da propriedade e valor adicionado |
+| PRJ-029 | Apresentação do diff JSON | Texto final completo exibido para aprovação individual |
+| PRJ-030 | Só pasta e somente estrutura | Simulação não escreve; criação usa barreira; nenhum npm |
+| FILA-001 | Seleção múltipla simulada | Nenhuma confirmação ou instalação |
+| FILA-002 | Automático | ID/fonte/versão exatos; silent, no-upgrade, sem force/aceite de fonte |
+| FILA-003 | Interativo | interactive sem silent; conclusão instrumentada |
+| FILA-004 | Ordem da fila | Instalar/verificar primeiro antes de instalar segundo |
+| FILA-005 | Cancelamento humano simulado | Não instalar; restantes não executados |
+| FILA-006 | Falha externa | Parar fila; não repetir ou remover |
+| FILA-007 | Instalador exige reinício | Parar sem reiniciar |
+| FILA-008 | Instalador zero, ferramenta não funcional | Verificação pendente; não avançar |
+| FILA-009 | Retomada, instalado e atualização disponível | Reconsultar/verificar; preservar sem instalar/atualizar |
+| FILA-010 | Instalação inconclusiva | Revisão antes de autorização |
+| FILA-011 | Servidores, dependências e ID adulterado | Aplicação bloqueada |
+| FILA-012 | Pacote/metadados/termos indisponíveis | Interromper antes da confirmação |
+| FILA-013 | Metadados mudam após autorização | Nenhuma mutação; nova revisão |
+| FILA-014 | Chamadas sem mocks | Barreiras de instalação, versão e confirmação |
+| FILA-015 | CLI inventariada e versão válida | Verificação aprovada |
+| FILA-016 | CLI não responde versão | Verificação reprovada |
+| FILA-017 | Aplicativo gráfico sem verificador funcional | Pendente; inventário não é funcionamento |
+| FILA-018 | Java de outra linha / JDK 21 | Rejeitar outra linha; exigir resposta 21 |
+| FILA-019 | Entrada instalar.ps1 -Fila no worker | Simulação, aplicação falsa e recusa; contadores exatos |
+| FILA-020 | WinGet indisponível | Nenhuma instalação |
+| FILA-021 | HRESULT WinGet de reinício | Interromper; demais itens não executados |
+| FILA-022 | Diagnóstico padrão | Não executar consultas de versão |
+| FILA-023 | Diagnóstico com versões | Executar apenas lista autorizada; não afirmar funcionalidade completa |
+| FILA-024 | Comando presente mas versão falha | Manter presença e indicar funcionamento inconclusivo |
+| FILA-025 | Consulta anterior deixa LASTEXITCODE não zero | Simulação/cancelamento devolvem zero ao menu sem herdar código nativo |
+| FILA-026 | Metadados WinGet em inglês/português | Reconhecer Version e Versão sem depender de encoding implícito no PowerShell 5.1; formato desconhecido sem versão |
+
+Seleção individual, CSV/arrays, três perfis e conflitos permanecem em QA-009 a 016 e QA-039 a 041. Atualizações sensíveis continuam em QA-024. PRJ-017 passa a exigir resultado estruturado com falho/não executados em vez de exceção sem relatório. Confirmação física do menu, termos reais, UAC, GUI, downloads, retomada após reinício físico, serviços e instalação npm permanecem NAO_EXECUTADO em validação real independente.

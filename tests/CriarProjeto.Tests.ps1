@@ -197,7 +197,10 @@ Describe 'Autorizacoes e falhas com IO e npm falsos' {
     It 'PRJ-017 falha de escrita interrompe antes de npm' {
         Mock Write-ArquivoProjeto { throw 'Falha de IO ficticia' } -ModuleName QaProjeto
         $p=QaProjeto\Get-PlanoProjeto 'falha' (Join-Path $TestDrive 'falha')
-        { QaProjeto\Invoke-PreparacaoProjeto $p $true } | Should Throw 'Falha de IO'
+        $r=QaProjeto\Invoke-PreparacaoProjeto $p $true
+        $r.Codigo | Should Be 1
+        $r.Contagens.Falhos | Should Be 1
+        $r.Contagens.NaoExecutados | Should Be 6
         Assert-MockCalled Invoke-DependenciasProjeto -ModuleName QaProjeto -Scope It -Times 0 -Exactly
     }
     It 'PRJ-018 falha npm e reportada sem repeticao' {
@@ -218,5 +221,60 @@ Describe 'Autorizacoes e falhas com IO e npm falsos' {
         Mock Get-DependenciasProjeto { @([PSCustomObject]@{Nome='typescript';Instalada=$false;Declarada=''}) } -ModuleName QaProjeto
         $p=QaProjeto\Get-PlanoProjeto 'pendente' (Join-Path $TestDrive 'pendente')
         (QaProjeto\Invoke-PreparacaoProjeto $p $true).Status | Should Be 'DEPENDENCIAS_VERIFICACAO_PENDENTE'
+    }
+    It 'PRJ-025 relatorio conta criados substituidos mantidos e recusados separadamente' {
+        $p=QaProjeto\Get-PlanoProjeto 'contagens' (Join-Path $TestDrive 'contagens')
+        $p.Itens[0].Acao='REVISAR'; $p.Itens[1].Acao='MANTER'; $p.Itens[2].Acao='REVISAR'
+        Mock Confirm-AcaoProjeto { $false } -ModuleName QaProjeto -ParameterFilter {$Frase -eq 'SUBSTITUIR tests/README.md'}
+        $r=QaProjeto\Invoke-PreparacaoProjeto $p $true
+        $r.Contagens.Criados | Should Be 4
+        $r.Contagens.Substituidos | Should Be 1
+        $r.Contagens.Mantidos | Should Be 1
+        $r.Contagens.Preservados | Should Be 1
+        $r.Contagens.NaoExecutados | Should Be 0
+        ($r.Arquivos.Preservados -contains 'tests/README.md') | Should Be $true
+    }
+    It 'PRJ-026 cancelamento nao atribui criacoes nem preservacoes ficticias' {
+        Mock Confirm-AcaoProjeto { $false } -ModuleName QaProjeto
+        $p=QaProjeto\Get-PlanoProjeto 'cancelar' (Join-Path $TestDrive 'cancelar')
+        $r=QaProjeto\Invoke-PreparacaoProjeto $p $true
+        $r.Contagens.Criados | Should Be 0
+        $r.Contagens.Preservados | Should Be 0
+        $r.Contagens.NaoExecutados | Should Be 7
+    }
+    It 'PRJ-027 repeticao mantem arquivos sem contar como criados' {
+        $p=QaProjeto\Get-PlanoProjeto 'repetir' (Join-Path $TestDrive 'repetir')
+        foreach($item in $p.Itens) { $item.Acao='MANTER' }
+        $r=QaProjeto\Invoke-PreparacaoProjeto $p $true
+        $r.Contagens.Criados | Should Be 0
+        $r.Contagens.Mantidos | Should Be 7
+        Assert-MockCalled Write-ArquivoProjeto -ModuleName QaProjeto -Scope It -Times 0 -Exactly
+    }
+    It 'PRJ-028 diff semantico ignora formatacao e mostra propriedade adicionada' {
+        $old='{"name":"aluno","scripts":{"test":"original"}}' | ConvertFrom-Json
+        $new="{`n  `"scripts`": { `"test`": `"original`" }, `"name`": `"aluno`" }" | ConvertFrom-Json
+        @(QaProjeto\Get-DiffJsonProjeto $old $new).Count | Should Be 0
+        $new.scripts | Add-Member -NotePropertyName typecheck -NotePropertyValue 'tsc --noEmit'
+        $lines=@(QaProjeto\Get-DiffJsonProjeto $old $new)
+        $lines.Count | Should Be 1
+        $lines[0] | Should Match '\["scripts"\]\["typecheck"\]'
+        $lines[0] | Should Not Match 'original|aluno'
+    }
+    It 'PRJ-029 diff exibe conteudo final antes de pedir substituicao' {
+        Import-QAFunctions (Join-Path $repo 'scripts\criar-projeto.ps1') 'QaProjetoDiff'
+        Mock Write-Host {} -ModuleName QaProjetoDiff
+        $item=[PSCustomObject]@{Relativo='package.json';Antes='{"name":"aluno"}';Depois='{"name":"aluno","scripts":{"typecheck":"tsc --noEmit"}}'}
+        QaProjetoDiff\Show-DiffProjeto $item
+        Assert-MockCalled Write-Host -ModuleName QaProjetoDiff -Scope It -Times 1 -Exactly -ParameterFilter {$Object -ceq $item.Depois}
+    }
+    It 'PRJ-030 pasta e somente estrutura nunca chamam npm' {
+        $root=Join-Path $TestDrive 'apenas-pasta'
+        (QaProjeto\Invoke-PastaProjeto 'pasta' $root).Status | Should Be 'SIMULACAO_PASTA'
+        Assert-MockCalled New-PastaProjeto -ModuleName QaProjeto -Scope It -Times 0 -Exactly
+        (QaProjeto\Invoke-PastaProjeto 'pasta' $root $true).Status | Should Be 'PASTA_CRIADA'
+        Assert-MockCalled New-PastaProjeto -ModuleName QaProjeto -Scope It -Times 1 -Exactly
+        $p=QaProjeto\Get-PlanoProjeto 'estrutura' (Join-Path $TestDrive 'estrutura')
+        (QaProjeto\Invoke-PreparacaoProjeto $p $true $true).Status | Should Match 'DEPENDENCIAS_NAO_SOLICITADAS'
+        Assert-MockCalled Invoke-DependenciasProjeto -ModuleName QaProjeto -Scope It -Times 0 -Exactly
     }
 }
