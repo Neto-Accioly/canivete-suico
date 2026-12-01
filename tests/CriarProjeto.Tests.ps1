@@ -133,6 +133,47 @@ Describe 'Estrutura didatica e caminhos controlados' {
             { QaProjeto\Resolve-RaizProjeto 'aluno' $dest } | Should Throw
         }
     }
+    It 'PRJ-031 template usa par Node16 sem node10 e preserva tipo do manifesto existente' {
+        $root=Join-Path $TestDrive 'resolucao'
+        [void][IO.Directory]::CreateDirectory($root)
+        Copy-Item (Join-Path $PSScriptRoot 'fixtures\projeto-playwright\package.json') (Join-Path $root 'package.json')
+        $before=(Get-FileHash (Join-Path $root 'package.json')).Hash
+        $p=QaProjeto\Get-PlanoProjeto 'resolucao' $root
+        $ts=($p.Itens | Where-Object Relativo -eq 'tsconfig.json').Depois | ConvertFrom-Json
+        $ts.compilerOptions.module | Should Be 'Node16'
+        $ts.compilerOptions.moduleResolution | Should Be 'Node16'
+        ($ts.compilerOptions.types -contains 'node') | Should Be $true
+        $ts.compilerOptions.noEmit | Should Be $true
+        $ts.compilerOptions.PSObject.Properties.Name -contains 'ignoreDeprecations' | Should Be $false
+        (($p.Itens | Where-Object Relativo -eq 'package.json').Depois | ConvertFrom-Json).type | Should Be 'commonjs'
+        (Get-FileHash (Join-Path $root 'package.json')).Hash | Should Be $before
+    }
+    It 'PRJ-032 recomenda tipos Node e TypeScript ausentes mesmo declarados sem instalar' {
+        $root=Join-Path $TestDrive 'tipos-ausentes'
+        [void][IO.Directory]::CreateDirectory($root)
+        [IO.File]::WriteAllText((Join-Path $root 'package.json'),'{"type":"commonjs","devDependencies":{"@playwright/test":"^1.65.1","@types/node":"^22.0.0","typescript":"^5.0.0"}}')
+        $p=QaProjeto\Get-PlanoProjeto 'tipos-ausentes' $root
+        ($p.Dependencias | Where-Object Nome -eq '@types/node').Declarada | Should Be '^22.0.0'
+        ($p.Dependencias | Where-Object Nome -eq '@types/node').Instalada | Should Be $false
+        Mock Write-Host {} -ModuleName QaProjeto
+        QaProjeto\Show-PlanoProjeto $p
+        Assert-MockCalled Write-Host -ModuleName QaProjeto -Scope It -Times 1 -Exactly -ParameterFilter {$Object -like 'PENDENCIA: @types/node *'}
+        Assert-MockCalled Write-Host -ModuleName QaProjeto -Scope It -Times 1 -Exactly -ParameterFilter {$Object -like 'PENDENCIA: typescript *'}
+        (QaProjeto\Invoke-PreparacaoProjeto $p).Status | Should Be 'SIMULACAO'
+    }
+    It 'PRJ-033 tipos Node instalados localmente nao sao recomendados como ausentes' {
+        $root=Join-Path $TestDrive 'tipos-presentes'
+        foreach($name in @('@playwright/test','typescript','@types/node')) {
+            $dir=Join-Path $root ('node_modules\'+$name.Replace('/','\'))
+            [void][IO.Directory]::CreateDirectory($dir)
+            [IO.File]::WriteAllText((Join-Path $dir 'package.json'),('{"name":"'+$name+'","version":"5.0.0"}'))
+        }
+        $p=QaProjeto\Get-PlanoProjeto 'tipos-presentes' $root
+        @($p.Dependencias | Where-Object {-not $_.Instalada}).Count | Should Be 0
+        Mock Write-Host {} -ModuleName QaProjeto
+        QaProjeto\Show-PlanoProjeto $p
+        Assert-MockCalled Write-Host -ModuleName QaProjeto -Scope It -Times 0 -Exactly -ParameterFilter {$Object -like 'PENDENCIA:*'}
+    }
 }
 
 Describe 'Autorizacoes e falhas com IO e npm falsos' {
@@ -275,6 +316,24 @@ Describe 'Autorizacoes e falhas com IO e npm falsos' {
         Assert-MockCalled New-PastaProjeto -ModuleName QaProjeto -Scope It -Times 1 -Exactly
         $p=QaProjeto\Get-PlanoProjeto 'estrutura' (Join-Path $TestDrive 'estrutura')
         (QaProjeto\Invoke-PreparacaoProjeto $p $true $true).Status | Should Match 'DEPENDENCIAS_NAO_SOLICITADAS'
+        Assert-MockCalled Invoke-DependenciasProjeto -ModuleName QaProjeto -Scope It -Times 0 -Exactly
+    }
+    It 'PRJ-034 recusar manifesto e tsconfig existentes preserva hashes e nao instala' {
+        $root=Join-Path $TestDrive 'preservar-config'
+        [void][IO.Directory]::CreateDirectory($root)
+        Copy-Item (Join-Path $PSScriptRoot 'fixtures\projeto-playwright\package.json') (Join-Path $root 'package.json')
+        [IO.File]::WriteAllText((Join-Path $root 'tsconfig.json'),'{"compilerOptions":{"module":"commonjs","moduleResolution":"node","types":["node"]}}')
+        [IO.File]::WriteAllText((Join-Path $root 'package-lock.json'),'{"lockfileVersion":3}')
+        $before=@{}
+        foreach($name in @('package.json','tsconfig.json','package-lock.json')) { $before[$name]=(Get-FileHash (Join-Path $root $name)).Hash }
+        $p=QaProjeto\Get-PlanoProjeto 'preservar-config' $root
+        $p.Itens=@($p.Itens | Where-Object Relativo -in @('package.json','tsconfig.json'))
+        Mock Confirm-AcaoProjeto {$false} -ModuleName QaProjeto -ParameterFilter {$Frase -like 'SUBSTITUIR *'}
+        $r=QaProjeto\Invoke-PreparacaoProjeto $p $true
+        $r.Status | Should Match 'ARQUIVOS_PRESERVADOS'
+        $r.Contagens.Preservados | Should Be 2
+        foreach($name in $before.Keys) { (Get-FileHash (Join-Path $root $name)).Hash | Should Be $before[$name] }
+        Assert-MockCalled Write-ArquivoProjeto -ModuleName QaProjeto -Scope It -Times 0 -Exactly
         Assert-MockCalled Invoke-DependenciasProjeto -ModuleName QaProjeto -Scope It -Times 0 -Exactly
     }
 }

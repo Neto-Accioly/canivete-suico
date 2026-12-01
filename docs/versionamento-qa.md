@@ -1,4 +1,20 @@
-﻿# Revisão autorizada para commits locais — 01/12/2026
+﻿# Lote de correção de tipagem Playwright — 01/12/2026
+
+Autorização específica para correção pequena, regressões seguras e um commit local; sem instalações, alterações no projeto existente ou push. Partida limpa no HEAD observado `25244d2`. O trabalho anterior já estava commitado e não é incluído novamente neste lote.
+
+Validado por `20261201-175923971-06a09296`: **103/103, MOCKADO**, após reproduzir duas regressões do gerador em `20261201-175257209-ab951ad6` (101 aprovados / 2 falhos). Fontes e XML/JSON conferidos. Commit de origem null nos resumos; HEAD observado não é atribuído retroativamente à execução.
+
+Lista explícita do commit autorizado:
+
+- Produção e QA: `scripts/criar-projeto.ps1`, `scripts/testar.ps1`, `tests/CriarProjeto.Tests.ps1`.
+- Documentação: `docs/criar-projeto.md`, `docs/defeitos.md`, `docs/plano-testes.md`, `docs/historico-execucoes.md`, `docs/versionamento-qa.md`.
+- Cópias derivadas: `evidencias/resumos/20261201-175257209-ab951ad6.json`, `evidencias/resumos/20261201-175923971-06a09296.json`, `evidencias/resumos/20261201-prj-tipagem-leitura.json`.
+
+Revisar o diff e índice desses 11 arquivos antes do commit, sem adição indiscriminada ou force de ignorados. Originais ficam locais e intactos. A leitura externa é evidência separada, com ressalva de mudanças entre consultas e notas iniciais não simultâneas aos hashes intermediários. Não usar essas mudanças externas como evidência de que o gerador modificou o projeto ou resolveu os avisos no editor. As cópias derivadas usam somente caminhos relativos e metadados mínimos, sem usuário/hostname/credenciais.
+
+## Histórico das revisões anteriores
+
+# Revisão autorizada para commits locais — 01/12/2026
 
 O usuário autorizou revisar o trabalho pendente, executar a suíte segura e criar commits locais organizados, preservando suas alterações, sem push ou instalações reais. Os 27 candidatos anteriores foram revisados; as 13 fontes conferiram com a execução de 18/11 e permaneceram intactas. O índice estava vazio. O novo resumo de 01/12 eleva o lote a 28 arquivos; as seções anteriores abaixo permanecem como histórico.
 

@@ -1,5 +1,26 @@
 # Histórico de execuções
 
+## Correção objetiva do criador Playwright/TypeScript — 01/12/2026
+
+Partida: `main`, árvore limpa, HEAD observado `25244d2`, três commits locais à frente da referência local origin/main. Escopo autorizado: corrigir o gerador, adicionar regressões e criar um commit local, sem push, instalação ou modificação do projeto existente. DEF-012/013 foram registrados inicialmente como relatos com causas não confirmadas no VS Code.
+
+Inspeção confirmou o modelo `commonjs/node` e que a detecção já distinguia declaração e pacote local, mas mostrava apenas `instalada: False`, sem orientação explícita. Mantida a estratégia de preservar manifesto/lockfile/configurações e nunca instalar npm sem consentimento. O novo modelo usa Node16/Node16 (TypeScript >= 4.7); o plano recomenda versões revisadas das dependências locais ausentes, inclusive `@types/node`. Não se remove `types: [node]` nem se oculta depreciação. Não houve mudança no fluxo de autorizações.
+
+| Execução / resumo derivado | Início São Paulo em 01/12/2026 | Classificação / resultado |
+| --- | --- | --- |
+| [20261201-175257209-ab951ad6](../evidencias/resumos/20261201-175257209-ab951ad6.json) | 17:52:57.209 −03:00 | MOCKADO, **103 casos, 101 aprovados, 2 falhos** antes da correção: PRJ-031 encontrou o par antigo, PRJ-032 não encontrou recomendação explícita |
+| [20261201-175923971-06a09296](../evidencias/resumos/20261201-175923971-06a09296.json) | 17:59:23.971 −03:00 | MOCKADO, **103/103 aprovados**, zero falhos, pendentes ou ignorados após a correção |
+
+Runner seguro em processo filho com política temporária, Pester local 3.4 / Windows PowerShell 5.1. São 43 QA, 34 PRJ e 26 FILA. PRJ-031 a 034 cobrem par de módulos/tipagem, dependências declaradas mas não instaladas, pacotes presentes e recusa de arquivos existentes com hashes preservados em fixtures. As barreiras de IO/npm continuam ativas; XML/JSON e hashes das fontes finais conferidos. Originais preservados e ignorados; cópias derivadas sanitizadas com **commit de origem null**, pois as fontes testadas eram da cópia de trabalho antes do commit local.
+
+### Leitura do projeto e mudanças externas
+
+O [registro separado](../evidencias/resumos/20261201-prj-tipagem-leitura.json), REAL_CONTROLADO somente de leitura, distingue os momentos: na primeira consulta foram observados Playwright 1.65.1, manifesto CommonJS sem TypeScript/@types/node declarados, ausência de seus manifestos locais e tsconfig commonjs/node. Posteriormente, @types/node estava declarado e localizado como 26.6.11, e o tsconfig passou a NodeNext. A autoria e os momentos dessas mudanças externas não foram determinados; esta tarefa não escreveu no projeto nem executou npm. Nada foi revertido.
+
+O original intermediário reuniu notas da leitura inicial com hashes coletados depois; a cópia derivada ressalva essa diferença temporal, separa as observações de sessão dos snapshots e inclui hashes dos dois originais intactos. Não afirmar imutabilidade global do projeto nem usar suas mudanças como aprovação do gerador. O tsconfig mudou entre os snapshots; os demais cinco caminhos mantiveram presença/hash nessa comparação específica.
+
+A versão efetiva de TypeScript no VS Code continua não confirmada; o compilador local não foi localizado nas consultas. A compatibilidade da escolha Node16 é fundamentada na documentação oficial e nas regressões do modelo, não em execução de tsc/Playwright. **Compilação, execução de testes do aluno e confirmação dos avisos no editor: NAO_EXECUTADO.** Nenhum programa foi instalado, nenhum serviço ou configuração persistente foi alterado e não houve push.
+
 ## Revisão e validação para commits locais — 01/12/2026
 
 Revisados os 27 arquivos pendentes do desenvolvimento de 18/11, partindo de `main` no commit `7ed439376796415fca5aca4f56e5e6162042501b`, com índice vazio. As 13 fontes registradas na execução final anterior conservaram seus SHA256; não houve alteração de produção ou testes nesta revisão. Foram conferidos diffs de produção, catálogo, testes, documentação e sete resumos derivados históricos, incluindo os hashes dos originais locais. Nenhuma alteração pendente foi descartada ou revertida.

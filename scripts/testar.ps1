@@ -25,7 +25,7 @@ function Get-QATecnicas {
         if ($id -in @(9,10)) { return @('ANALISE_ESTATICA','LEITURA_CONTROLADA') }
         if ($id -ge 1 -and $id -le 8) { return @('MOCK','LEITURA_ESCRITA_FIXTURE_TEMPORARIA') }
         if ($id -ge 11 -and $id -le 20) { return @('MOCK') }
-        if ($id -ge 21 -and $id -le 30) { return @('MOCK','LEITURA_ESCRITA_FIXTURE_TEMPORARIA') }
+        if ($id -ge 21 -and $id -le 34) { return @('MOCK','LEITURA_ESCRITA_FIXTURE_TEMPORARIA') }
         throw "Caso PRJ nao mapeado: $Caso"
     }
     if ($Caso -notmatch '^QA-(\d{3})\b') { throw "Caso sem ID de classificacao: $Caso" }

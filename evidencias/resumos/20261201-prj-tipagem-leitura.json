@@ -1,0 +1,112 @@
+{
+  "registro": "20261201-prj-tipagem-leitura",
+  "data": "2026-12-01",
+  "tipo_execucao": "REAL_CONTROLADO",
+  "grau_comprovacao": "COMPROVADO_POR_ARTEFATO para snapshots de hashes; metadados iniciais OBSERVADO_NA_SESSAO",
+  "commit_origem": null,
+  "leitura_inicial_sessao": {
+    "manifesto": "commonjs; somente @playwright/test ^1.65.1",
+    "pacotes_locais": "Playwright 1.65.1; TypeScript e @types/node nao localizados na primeira consulta",
+    "limite": "Nao identifica compilador do VS Code nem dependencias em ancestrais",
+    "tsconfig": "commonjs/node; types node"
+  },
+  "snapshot_intermediario": [
+    {
+      "arquivo": "package.json",
+      "presente": true,
+      "sha256": "880D479DFC5BC3603BAACC31E2BBF9B6F8FD595856122FB6F921FE3B18A5F99E"
+    },
+    {
+      "arquivo": "tsconfig.json",
+      "presente": true,
+      "sha256": "B05B032084203EA6353C4D1D0D5243F005D22E6CF2AF360E833DB3BDF692B6ED"
+    },
+    {
+      "arquivo": "package-lock.json",
+      "presente": true,
+      "sha256": "894C1CBFB7132AF3D71C998BCB52D44A6D54A8DE53B4B8E0A0364A97F22D134C"
+    },
+    {
+      "arquivo": "node_modules/@playwright/test/package.json",
+      "presente": true,
+      "sha256": "72FF26856A8B26394F293275B6B485E85823218524F41A9C65C62615CD783542"
+    },
+    {
+      "arquivo": "node_modules/typescript/package.json",
+      "presente": false,
+      "sha256": null
+    },
+    {
+      "arquivo": "node_modules/@types/node/package.json",
+      "presente": true,
+      "sha256": "458B00E3E0F977B45A9167D4D8868CE3A58766FFE798F4168EB819486A293005"
+    }
+  ],
+  "snapshot_final": {
+    "registro": "20261201-prj-tipagem-leitura-final",
+    "tipo_execucao": "REAL_CONTROLADO",
+    "escopo": "Leitura de seis caminhos conhecidos; nenhuma escrita ou execucao de codigo no projeto",
+    "arquivos": [
+      {
+        "arquivo": "package.json",
+        "presente": true,
+        "sha256": "880D479DFC5BC3603BAACC31E2BBF9B6F8FD595856122FB6F921FE3B18A5F99E",
+        "igual_ao_snapshot_anterior": true
+      },
+      {
+        "arquivo": "tsconfig.json",
+        "presente": true,
+        "sha256": "1FEF32F508A80A724479C1870F9F8671FD855ABC1B79E1188D9AE47FBCA97FA6",
+        "igual_ao_snapshot_anterior": false
+      },
+      {
+        "arquivo": "package-lock.json",
+        "presente": true,
+        "sha256": "894C1CBFB7132AF3D71C998BCB52D44A6D54A8DE53B4B8E0A0364A97F22D134C",
+        "igual_ao_snapshot_anterior": true
+      },
+      {
+        "arquivo": "node_modules/@playwright/test/package.json",
+        "presente": true,
+        "sha256": "72FF26856A8B26394F293275B6B485E85823218524F41A9C65C62615CD783542",
+        "igual_ao_snapshot_anterior": true
+      },
+      {
+        "arquivo": "node_modules/typescript/package.json",
+        "presente": false,
+        "sha256": null,
+        "igual_ao_snapshot_anterior": true
+      },
+      {
+        "arquivo": "node_modules/@types/node/package.json",
+        "presente": true,
+        "sha256": "458B00E3E0F977B45A9167D4D8868CE3A58766FFE798F4168EB819486A293005",
+        "igual_ao_snapshot_anterior": true
+      }
+    ],
+    "metadados": {
+      "compilerOptions": {
+        "target": "ES2020",
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
+        "strict": true,
+        "noEmit": true,
+        "types": [
+          "node"
+        ]
+      },
+      "tipo_manifesto": "commonjs",
+      "tipos_node_declarados": "^26.6.11",
+      "tipos_node_local": "26.6.11",
+      "playwright_declarado": "^1.65.1"
+    },
+    "limite": "Mudancas observadas entre consultas externas; autoria e momento exatos nao determinados"
+  },
+  "proveniencia": {
+    "sanitizacao": "Copia derivada com caminhos relativos, hashes e metadados selecionados; sem usuario, hostname ou caminhos absolutos; originais preservados",
+    "original_final_sha256": "0654EC3B55392D45DF0129E6E32F91F201BACB824D19EDAEA54AB69113C32131",
+    "ressalva": "O original intermediario agrega notas da leitura inicial a hashes coletados depois; as notas nao comprovam simultaneidade com os hashes. Esta derivada separa os momentos e preserva a ressalva.",
+    "original_intermediario_sha256": "2D91332E371E7345E064DE27C367390C9B67E79687ED4E43D1ADFF2CFBD95430"
+  },
+  "conclusao": "Projeto nao modificado por esta tarefa. Foram observadas mudancas externas entre consultas, incluindo presenca posterior de @types/node e tsconfig NodeNext; nao se afirma imutabilidade global nem resolucao dos avisos no editor."
+}

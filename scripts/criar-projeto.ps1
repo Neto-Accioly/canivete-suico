@@ -184,6 +184,9 @@ O Canivete prepara o ambiente; voce escreve seus testes.
 - tsconfig.json: configuracao de tipos; Playwright transpila TS mas nao substitui a verificacao de tipos.
 
 As dependencias sao locais ao projeto. Sua instalacao exige autorizacao separada.
+O tsconfig proposto usa Node16/Node16 e requer TypeScript >= 4.7.
+types: [node] requer @types/node acessivel; criar arquivos nao instala tipagem.
+Se preservar o manifesto ou pular npm, revise as pendencias antes de usar typecheck.
 Nao foi instalado navegador automaticamente. Um cache encontrado nao comprova compatibilidade.
 Depois de escrever seus testes e preparar dependencias, os scripts test:e2e e typecheck podem ser usados.
 Sem testes escritos pelo aluno, o executor pode informar que nao encontrou testes.
@@ -204,8 +207,8 @@ export default defineConfig({
 {
   "compilerOptions": {
     "target": "ES2020",
-    "module": "commonjs",
-    "moduleResolution": "node",
+    "module": "Node16",
+    "moduleResolution": "Node16",
     "strict": true,
     "noEmit": true,
     "types": ["node"]
@@ -251,7 +254,17 @@ function Show-PlanoProjeto {
     Write-Host "Existente: package.json=$($Plano.Existente.PackageJson) | package-lock.json=$($Plano.Existente.PackageLock) | node_modules=$($Plano.Existente.NodeModules)"
     foreach ($item in $Plano.Itens) { Write-Host "$($item.Acao): $($item.Relativo)" }
     Write-Host "Node: $($Plano.Ambiente.Node) | versao de arquivo: $($Plano.Ambiente.VersaoNode) | npm: $($Plano.Ambiente.Npm)"
-    foreach ($dep in $Plano.Dependencias) { Write-Host "Dependencia: $($dep.Nome) | instalada: $($dep.Instalada) | versao: $($dep.Versao) | declarada: $($dep.Declarada)" }
+    foreach ($dep in $Plano.Dependencias) {
+        Write-Host "Dependencia: $($dep.Nome) | instalada: $($dep.Instalada) | versao: $($dep.Versao) | declarada: $($dep.Declarada)"
+        if (-not $dep.Instalada) {
+            $nota = switch ($dep.Nome) {
+                '@types/node' { 'types: [node] exige tipos Node acessiveis; revise a versao compativel com Node e TypeScript.' }
+                'typescript' { 'O template Node16/Node16 requer TypeScript >= 4.7; confirme tambem a versao selecionada no VS Code.' }
+                default { 'Revise a dependencia local e sua compatibilidade com o projeto.' }
+            }
+            Write-Host "PENDENCIA: $($dep.Nome) nao localizado localmente. $nota Recomenda-se preparar a dependencia com versao revisada e autorizacao separada; preservar arquivos ou pular npm nao a instala."
+        }
+    }
     Write-Host "Cache navegadores: $($Plano.Navegadores.Diretorios -join ', ') | $($Plano.Navegadores.Nota)"
     Write-Host 'Nao criar testes prontos; nao inicializar Git; nao instalar navegadores. Alteracoes e npm exigem confirmacoes distintas.'
 }

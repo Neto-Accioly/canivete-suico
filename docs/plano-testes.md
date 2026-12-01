@@ -163,4 +163,15 @@ Os casos abaixo são globalmente MOCKADO. FILA combina funções isoladas, mocks
 | FILA-025 | Consulta anterior deixa LASTEXITCODE não zero | Simulação/cancelamento devolvem zero ao menu sem herdar código nativo |
 | FILA-026 | Metadados WinGet em inglês/português | Reconhecer Version e Versão sem depender de encoding implícito no PowerShell 5.1; formato desconhecido sem versão |
 
+## Regressões de tipagem do criador — 01/12/2026
+
+| ID | Técnica / cenário | Resultado esperado |
+| --- | --- | --- |
+| PRJ-031 | MOCKADO, leitura de modelo em fixture com manifesto CommonJS preexistente | `module` e `moduleResolution` Node16; manter `types: [node]`, noEmit e tipo do manifesto; sem ignoreDeprecations |
+| PRJ-032 | MOCKADO, dependências declaradas sem pacotes locais | Detectar e recomendar `@types/node`/TypeScript ausentes mesmo declarados; simulação sem instalação |
+| PRJ-033 | MOCKADO, pacotes locais fictícios | Identificar presença sem recomendar instalação de pacotes já presentes |
+| PRJ-034 | MOCKADO, recusa individual de manifesto e tsconfig | Preservar hashes de manifesto/configuração/lockfile; nenhuma escrita ou npm |
+
+Os cenários reproduzem condições do relato com dados fictícios, não o VS Code real. Node16 requer TypeScript >= 4.7; a versão efetiva do editor não é conhecida e compilação TypeScript/execução Playwright permanecem NAO_EXECUTADO. Preservar o manifesto e recusar npm deixa dependências pendentes por escolha explícita. Não se remove `types: [node]` nem se oculta depreciação para aparentar correção.
+
 Seleção individual, CSV/arrays, três perfis e conflitos permanecem em QA-009 a 016 e QA-039 a 041. Atualizações sensíveis continuam em QA-024. PRJ-017 passa a exigir resultado estruturado com falho/não executados em vez de exceção sem relatório. Confirmação física do menu, termos reais, UAC, GUI, downloads, retomada após reinício físico, serviços e instalação npm permanecem NAO_EXECUTADO em validação real independente.
