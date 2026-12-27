@@ -1,6 +1,12 @@
-﻿# Canivete Suíço — NETO-LAB
+# Canivete Suíço — NETO-LAB
+
+**Projeto experimental encerrado em 26/12/2026.** Preservado como estudo de caso de QA/QE, sem compromisso de manutenção. Leia as [conclusões e lições aprendidas](docs/encerramento.md).
 
 Utilitário PowerShell para diagnosticar e preparar um laboratório de QA Automation. **O Canivete prepara o ambiente; o aluno escreve seus testes.** Requer Windows PowerShell 5.1. Não precisa instalar módulos para usar diagnóstico, planejamento ou criação de estrutura.
+
+O [roteiro após formatação](docs/pos-formatacao.md) fica como referência experimental. Para estudar o projeto como portfólio de QA/QE, comece pelo [estudo de caso](docs/portfolio.md) e pela [estratégia de testes](docs/estrategia-testes.md).
+
+Estado final: **120/120 verificações aprovadas, MOCKADO**. Instalações reais e reconstrução completa de um Windows não foram validadas; o encerramento não representa aceitação operacional. Veja o [relatório consolidado](docs/entrega.md) para funcionalidades, evidências e validações reais ainda não executadas.
 
 ## Começar
 

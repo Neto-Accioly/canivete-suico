@@ -1,5 +1,11 @@
 # QA do NETO-LAB
 
+## Estado de conclusão — 26/12/2026
+
+O runner inclui quatro arquivos de suíte: QA, CriarProjeto, Fila e Menu. As referências a 43/67 casos nas seções históricas abaixo descrevem etapas anteriores; a contagem e os resultados atuais estão no [histórico](historico-execucoes.md). A [estratégia](estrategia-testes.md) relaciona riscos, perguntas, oráculos e referências para estudar o trabalho como portfólio.
+
+O menu agora oferece funções testáveis, mas `Invoke-ScriptMenu` é substituída por BARREIRA_QA ao importar funções no harness. MEN nunca chama os scripts reais, mesmo quando simula Aplicar. A barreira exige mocks explícitos no módulo; não foi afrouxada a análise de novas invocações nativas. Todos os testes continuam globalmente MOCKADO. A consulta real de diagnóstico é registrada separadamente, inclusive erros de acesso da sandbox.
+
 ## Atualização de desenvolvimento — 18/11/2026
 
 Além das camadas históricas descritas abaixo, `scripts/fila.ps1` reúne política, ordenação, revalidação, comandos WinGet e verificações da fila. É carregado pelo instalador somente com `-Fila`; o caminho legado do Node é preservado. `scripts/canivete.ps1` apresenta o menu. O catálogo concentra seleção e ordem; servidores e operações fora do WinGet não são aplicados pela fila.

@@ -1,0 +1,189 @@
+{
+  "registro": "20261226-diagnostico-leitura",
+  "data_sao_paulo": "2026-12-26",
+  "tipo_execucao": "REAL_CONTROLADO",
+  "grau_comprovacao": "COMPROVADO POR ARTEFATO",
+  "commit_origem": null,
+  "escopo": "Leitura local e consultas de versao; sem projeto de aluno, instalacao, WinGet executado ou alteracoes persistentes",
+  "original_sha256": "697E9B5C8C1660D17252D93DD9789B69EACA5980615D7643B3DA50AF2B1FB8E4",
+  "script_sha256": null,
+  "sanitizacao": "Copia derivada; originais intactos. Caminhos, fontes e erros omitidos. Na leitura inicial, a saida incorretamente aceita do VS Code foi removida nesta copia e identificada como DEF-017; nao e versao comprovada. Hash do script inicial nao foi capturado junto ao original.",
+  "resultados": [
+    {
+      "nome": "Git",
+      "categoria": "Terminal",
+      "status": "ENCONTRADO",
+      "versao": "git version 2.56.0.windows.4"
+    },
+    {
+      "nome": "WinGet",
+      "categoria": "Terminal",
+      "status": "ENCONTRADO",
+      "versao": "-"
+    },
+    {
+      "nome": "VS Code",
+      "categoria": "Terminal",
+      "status": "ENCONTRADO",
+      "versao": "-"
+    },
+    {
+      "nome": "Node.js",
+      "categoria": "Terminal",
+      "status": "ENCONTRADO",
+      "versao": "v26.13.1"
+    },
+    {
+      "nome": "npm",
+      "categoria": "Terminal",
+      "status": "ENCONTRADO",
+      "versao": "11.20.0"
+    },
+    {
+      "nome": "Java JDK/JRE",
+      "categoria": "Terminal",
+      "status": "NAO LOCALIZADO",
+      "versao": "-"
+    },
+    {
+      "nome": "Java Compiler",
+      "categoria": "Terminal",
+      "status": "NAO LOCALIZADO",
+      "versao": "-"
+    },
+    {
+      "nome": "Maven",
+      "categoria": "Terminal",
+      "status": "NAO LOCALIZADO",
+      "versao": "-"
+    },
+    {
+      "nome": "Python",
+      "categoria": "Terminal",
+      "status": "ENCONTRADO",
+      "versao": "-"
+    },
+    {
+      "nome": "TypeScript CLI",
+      "categoria": "Terminal",
+      "status": "NAO LOCALIZADO",
+      "versao": "-"
+    },
+    {
+      "nome": "k6",
+      "categoria": "Terminal",
+      "status": "NAO LOCALIZADO",
+      "versao": "-"
+    },
+    {
+      "nome": "Docker CLI",
+      "categoria": "Terminal",
+      "status": "NAO LOCALIZADO",
+      "versao": "-"
+    },
+    {
+      "nome": "MySQL CLI",
+      "categoria": "Terminal",
+      "status": "NAO LOCALIZADO",
+      "versao": "-"
+    },
+    {
+      "nome": "MongoDB Shell",
+      "categoria": "Terminal",
+      "status": "NAO LOCALIZADO",
+      "versao": "-"
+    },
+    {
+      "nome": "Consulta de aplicativos",
+      "categoria": "Aplicativo",
+      "status": "ERRO NA CONSULTA",
+      "versao": "-"
+    },
+    {
+      "nome": "IntelliJ IDEA",
+      "categoria": "Aplicativo",
+      "status": "ERRO NA CONSULTA",
+      "versao": "-"
+    },
+    {
+      "nome": "Postman",
+      "categoria": "Aplicativo",
+      "status": "ERRO NA CONSULTA",
+      "versao": "-"
+    },
+    {
+      "nome": "Insomnia",
+      "categoria": "Aplicativo",
+      "status": "ERRO NA CONSULTA",
+      "versao": "-"
+    },
+    {
+      "nome": "Mockoon",
+      "categoria": "Aplicativo",
+      "status": "ERRO NA CONSULTA",
+      "versao": "-"
+    },
+    {
+      "nome": "MySQL Workbench",
+      "categoria": "Aplicativo",
+      "status": "ERRO NA CONSULTA",
+      "versao": "-"
+    },
+    {
+      "nome": "MySQL Server",
+      "categoria": "Aplicativo",
+      "status": "ERRO NA CONSULTA",
+      "versao": "-"
+    },
+    {
+      "nome": "MongoDB Server",
+      "categoria": "Aplicativo",
+      "status": "ERRO NA CONSULTA",
+      "versao": "-"
+    },
+    {
+      "nome": "MongoDB Compass",
+      "categoria": "Aplicativo",
+      "status": "ERRO NA CONSULTA",
+      "versao": "-"
+    },
+    {
+      "nome": "Docker Desktop",
+      "categoria": "Aplicativo",
+      "status": "ERRO NA CONSULTA",
+      "versao": "-"
+    },
+    {
+      "nome": "JMeter",
+      "categoria": "Aplicativo",
+      "status": "ERRO NA CONSULTA",
+      "versao": "-"
+    },
+    {
+      "nome": "GitHub Desktop",
+      "categoria": "Aplicativo",
+      "status": "ERRO NA CONSULTA",
+      "versao": "-"
+    },
+    {
+      "nome": "Servicos de banco de dados",
+      "categoria": "Servico",
+      "status": "ERRO NA CONSULTA",
+      "versao": "-"
+    },
+    {
+      "nome": "Projeto",
+      "categoria": "Projeto",
+      "status": "NAO INFORMADO",
+      "versao": "-"
+    }
+  ],
+  "limites": [
+    "Registro e servicos tiveram erros de consulta na sandbox",
+    "VS Code localizado; versao/funcionamento inconclusivos",
+    "Git, Node e npm responderam versoes; nao certifica recursos completos",
+    "Ausencia no escopo consultado nao e ausencia global",
+    "WinGet e Python somente localizados; sem consulta de versao",
+    "Nenhum projeto de aluno consultado ou modificado"
+  ]
+}

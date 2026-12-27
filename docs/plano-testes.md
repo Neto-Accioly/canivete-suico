@@ -4,6 +4,8 @@ Versão inicial: 2026-11-17. Escopo: catálogo, seleção, detecção, planejame
 
 ## Tipo global e técnicas individuais
 
+A fundamentação adotada em 26/12/2026, os riscos e as missões de investigação estão na [estratégia de testes](estrategia-testes.md). Não se atribui essa abordagem retroativamente às execuções históricas.
+
 As execuções automatizadas QA-001 a QA-043 são globalmente **MOCKADO**: operações externas isoladas, sem instalação real. Isso não significa que cada linha usa mock. Análise estática e leitura controlada do catálogo, fontes e fixtures também são reais, dentro desse isolamento. `REAL_CONTROLADO`, `MANUAL` e `NAO_EXECUTADO` seguem os critérios do [guia](qa.md); aprovação e tipo são independentes.
 
 | Casos | `casos[].tecnicas` predominantes |
@@ -163,6 +165,26 @@ Os casos abaixo são globalmente MOCKADO. FILA combina funções isoladas, mocks
 | FILA-025 | Consulta anterior deixa LASTEXITCODE não zero | Simulação/cancelamento devolvem zero ao menu sem herdar código nativo |
 | FILA-026 | Metadados WinGet em inglês/português | Reconhecer Version e Versão sem depender de encoding implícito no PowerShell 5.1; formato desconhecido sem versão |
 
+## Regressões de conclusão — 26/12/2026
+
+Todas as verificações abaixo são globalmente MOCKADO. MEN usa funções isoladas, respostas programadas, leitura controlada do catálogo e uma barreira que substitui a chamada de scripts; não é teste físico do terminal. FILA mantém as barreiras nativas existentes.
+
+| ID | Cenário / risco | Resultado esperado |
+| --- | --- | --- |
+| MEN-001 | Seleção CSV, modo interativo e transição simulação/aplicação falsa | Mesmos nomes e modo; primeira chamada sem Aplicar; segunda só após PREPARAR |
+| MEN-002 | Perfil e recusa da aplicação | Modo AUTOMATICO padrão; somente simulação |
+| MEN-003 | Seleção vazia | Cancelar sem chamar scripts |
+| MEN-004 | Todas e confirmação com caixa diferente | T seleciona catálogo; preparar não autoriza aplicação |
+| MEN-005 | Simulação com código de revisão | Retornar sem perguntar nem aplicar |
+| MEN-006 | Projeto e destino final | Manter Nome/Destino e omitir npm por padrão; aplicação falsa separada |
+| MEN-007 | Diagnóstico de projeto | Encaminhar somente leitura e versões |
+| MEN-008 | Modo inválido | Rejeitar antes de chamar script |
+| MEN-009 | Invocação sem mock | BARREIRA_QA impede scripts reais |
+| FILA-027 | Exceção na primeira consulta do plano | Relatório com INTERROMPIDO e restantes NAO_EXECUTADO; zero confirmação/instalação |
+| FILA-028 | Exceção na segunda consulta do plano | Não instalar nem o primeiro item; relatar os dois e retornar revisão |
+| FILA-029 | Launcher retorna erro com números e código zero; versão válida em várias linhas; código não zero | Erro não é versão; retornar Valida falso e Versao hífen; preservar versão legítima e rejeitar retorno não zero |
+| FILA-030 | Mesma classe de erro no verificador de versão da fila | Rejeitar erro e preservar código/comando; aceitar resposta legítima; não lançar executável real |
+
 ## Regressões de tipagem do criador — 01/12/2026
 
 | ID | Técnica / cenário | Resultado esperado |
@@ -171,6 +193,10 @@ Os casos abaixo são globalmente MOCKADO. FILA combina funções isoladas, mocks
 | PRJ-032 | MOCKADO, dependências declaradas sem pacotes locais | Detectar e recomendar `@types/node`/TypeScript ausentes mesmo declarados; simulação sem instalação |
 | PRJ-033 | MOCKADO, pacotes locais fictícios | Identificar presença sem recomendar instalação de pacotes já presentes |
 | PRJ-034 | MOCKADO, recusa individual de manifesto e tsconfig | Preservar hashes de manifesto/configuração/lockfile; nenhuma escrita ou npm |
+| PRJ-035 | MOCKADO, somente typescript ausente e pacote tsc fictício presente | Detectar ausência sem declaração, recomendar pacote oficial, nunca selecionar tsc; simulação sem npm |
+| PRJ-036 | MOCKADO, typescript declarado sem pacote local | Preservar faixa de versão nos argumentos; oferecer etapa npm com confirmação separada; recusa sem escrita/instalação |
+| PRJ-037 | MOCKADO, manifesto recusado e modo somente estrutura | Continuar informando pendências; preservar manifesto; não solicitar/executar npm |
+| PRJ-038 | MOCKADO, typescript local presente | Não recomendar como ausente e não reinstalar |
 
 Os cenários reproduzem condições do relato com dados fictícios, não o VS Code real. Node16 requer TypeScript >= 4.7; a versão efetiva do editor não é conhecida e compilação TypeScript/execução Playwright permanecem NAO_EXECUTADO. Preservar o manifesto e recusar npm deixa dependências pendentes por escolha explícita. Não se remove `types: [node]` nem se oculta depreciação para aparentar correção.
 

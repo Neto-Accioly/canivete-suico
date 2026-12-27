@@ -138,6 +138,30 @@ Describe 'Fila sequencial isolada' {
             $r.Texto | Should Match 'QA_ULTIMO_CODIGO: 0'
         }
     }
+    It 'FILA-027 falha no plano completo relata todos sem confirmar nem instalar' {
+        Mock Get-PlanoFilaAtual { throw 'Falha ficticia de consulta' } -ModuleName QaFila
+        $r=QaFila\Invoke-FilaPreparacao $items $wg AUTOMATICO $true
+        $r.Codigo | Should Be 2
+        $r.Ferramentas.Count | Should Be 2
+        $r.Ferramentas[0].Status | Should Be 'INTERROMPIDO'
+        $r.Ferramentas[0].Detalhe | Should Match 'Falha ficticia'
+        $r.Ferramentas[1].Status | Should Be 'NAO_EXECUTADO'
+        Assert-MockCalled Confirm-AcaoFila -ModuleName QaFila -Times 0 -Exactly -Scope It
+        Assert-MockCalled Invoke-PacoteFila -ModuleName QaFila -Times 0 -Exactly -Scope It
+    }
+    It 'FILA-028 erro no segundo plano impede aplicar inclusive o primeiro' {
+        Mock Get-PlanoFilaAtual {
+            param($Item,$WinGet)
+            if ($Item.nome -eq 'VS Code') { throw 'Falha ficticia no segundo item' }
+            [PSCustomObject]@{Item=$Item;Estado=@{Instalacao='NAO LOCALIZADA'};Deteccao=@{Status='NAO LOCALIZADA'};Plano=@{Acao='INSTALAR'}}
+        } -ModuleName QaFila
+        $r=QaFila\Invoke-FilaPreparacao $items $wg AUTOMATICO $true
+        $r.Codigo | Should Be 2
+        $r.Ferramentas[0].Status | Should Be 'NAO_EXECUTADO'
+        $r.Ferramentas[1].Status | Should Be 'INTERROMPIDO'
+        Assert-MockCalled Confirm-AcaoFila -ModuleName QaFila -Times 0 -Exactly -Scope It
+        Assert-MockCalled Invoke-PacoteFila -ModuleName QaFila -Times 0 -Exactly -Scope It
+    }
     It 'FILA-026 metadados reconhecem Version e Versao acentuada no PowerShell 5.1' {
         $portuguese='Vers' + [char]0x00e3 + 'o: 21.0.4'
         (QaFila\Read-MetadadosFila @($portuguese,'License: fixture') 0).Versao | Should Be '21.0.4'
@@ -169,6 +193,14 @@ Describe 'Verificacao pos instalacao isolada' {
         Mock Invoke-VersaoFila { [PSCustomObject]@{Valida=$true;Versao='javac 21.0.4'} } -ModuleName QaFilaVerificacao
         (QaFilaVerificacao\Get-VerificacaoFila $jdk $wg) | Should Be $true
     }
+    It 'FILA-030 fila rejeita saida de erro com versao e retorno zero' {
+        $r=QaFilaVerificacao\Read-VersaoFila @('Error: EPERM: fixture','Node.js v26.13.1') 0 'code.cmd'
+        $r.Valida | Should Be $false
+        $r.Versao | Should Be ''
+        $r.Comando | Should Be 'code.cmd'
+        (QaFilaVerificacao\Read-VersaoFila @('git version 2.56.0') 0 'git.exe').Valida | Should Be $true
+        (QaFilaVerificacao\Read-VersaoFila @('git version 2.56.0') 1 'git.exe').Valida | Should Be $false
+    }
 }
 
 Import-QAFunctions (Join-Path $repo 'scripts\verificar.ps1') 'QaVersoes'
@@ -196,5 +228,14 @@ Describe 'Diagnostico com versoes opcionais' {
         $r=@(QaVersoes\Get-FerramentasTerminal)
         ($r | Where-Object Nome -eq 'Git').Status | Should Be 'ENCONTRADO'
         ($r | Where-Object Nome -eq 'Git').Observacao | Should Match 'inconclusivos'
+    }
+    It 'FILA-029 mensagem de erro com numeros e codigo zero nao comprova versao' {
+        $r=QaVersoes\Read-VersaoDiagnostico @('Error: EPERM: fixture','Node.js v26.13.1') 0
+        $r.Valida | Should Be $false
+        $r.Versao | Should Be '-'
+        $ok=QaVersoes\Read-VersaoDiagnostico @('1.146.0','fixture-commit','x64') 0
+        $ok.Valida | Should Be $true
+        $ok.Versao | Should Match '^1.146.0'
+        (QaVersoes\Read-VersaoDiagnostico @('git version 2.56.0') 1).Valida | Should Be $false
     }
 }

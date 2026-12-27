@@ -1,5 +1,7 @@
 # Guia do Canivete Suíço
 
+Projeto experimental encerrado em 26/12/2026. Material preservado como referência, sem manutenção prometida. Consulte as [conclusões](encerramento.md).
+
 O Canivete prepara o laboratório de QA. O aluno escreve seus testes, cenários e assertions. Requer Windows PowerShell 5.1; não instala dependências para executar o próprio utilitário.
 
 ## Iniciar
@@ -11,6 +13,8 @@ Na raiz do repositório:
 ```
 
 O menu oferece diagnóstico, preparação e criação de projeto. A primeira passagem é sempre simulação. Solicitar aplicação ainda exige as confirmações individuais dos scripts. Também é possível usar os comandos abaixo diretamente.
+
+Em Preparar ambiente, deixe Perfil vazio para selecionar nomes separados por vírgula. O menu exibe os nomes do catálogo; `T` seleciona todos e Enter ou `Q` cancela. A seleção e o modo são reutilizados ao solicitar aplicação, sem uma segunda escolha de ferramentas. A seleção por números continua disponível no instalador chamado diretamente. Consulte também o [roteiro após formatação](pos-formatacao.md).
 
 ## Diagnosticar
 

@@ -1,5 +1,56 @@
 # Histórico de execuções
 
+## Revisão final para publicação — 27/12/2026
+
+Retomada após interrupção da sessão anterior. Confirmados os hashes de todos os arquivos registrados na execução `20261226-205150495-325110bb`, sem divergências; permanece válido o resultado **120/120 MOCKADO** para essas fontes. Não houve nova execução nem instalação real. Conferidos dez derivados do lote, hashes dos originais XML/JSON, contagens e links locais; brutos continuam ignorados. Alterações finais restritas à documentação de encerramento, incluindo correção de redação e registro da revisão. Fetch atualizou a referência remota antes da publicação; índice inicial vazio. O proprietário confirmou concluir e publicar o encerramento, deixando estudos e configurações para outra sessão.
+
+## Decisão final de encerramento — 26/12/2026
+
+Após avaliar benefício e custo de manutenção, o proprietário decidiu encerrar o Canivete como projeto experimental e preservar o estudo de caso de QA/QE. A meta de entrega operacional em 30/12 foi substituída por encerramento documental e publicação do trabalho validado. Cenários reais não realizados permanecem NAO_EXECUTADO e não são obrigações para concluir o projeto. Nenhuma instalação foi feita para o encerramento.
+
+Ajustes finais: aviso no README/guias, [conclusões e lições aprendidas](encerramento.md), revisão do registro técnico e alinhamento da estratégia/portfólio. Produção e testes conservam os hashes da execução final 120/120 MOCKADO; a revisão documental não é nova execução da suíte. Commit e push autorizados; sucesso efetivo conferido no Git, sem atribuir commit posterior como origem das fontes testadas.
+
+## Conclusão técnica e portfólio — 26/12/2026
+
+Retomada com alterações de DEF-014 preservadas. O proprietário autorizou desenvolvimento autônomo, commits e push. Recuperada a missão original no histórico; a configuração específica do Dot não pôde ser lida pela interface, cuja consulta expirou. Ela não foi apresentada como fonte confirmada. A estratégia de referências foi adotada nesta data, sem atribuição retrospectiva às execuções históricas.
+
+| Execução / resumo | Início São Paulo, 26/12/2026 | Resultado global MOCKADO |
+| --- | --- | --- |
+| [20261226-203300872-d7eb80e5](../evidencias/resumos/20261226-203300872-d7eb80e5.json) | 20:33:00.872 −03:00 | 107/107; baseline anterior |
+| [20261226-203708274-587cf564](../evidencias/resumos/20261226-203708274-587cf564.json) | 20:37:08.274 −03:00 | 116/116; nove regressões do menu |
+| [20261226-204552805-713221ce](../evidencias/resumos/20261226-204552805-713221ce.json) | 20:45:52.805 −03:00 | 118 casos, 116 aprovados e dois falhos; FILA-027/028 reproduzem DEF-016 |
+| [20261226-204832195-6382eeaf](../evidencias/resumos/20261226-204832195-6382eeaf.json) | 20:48:32.195 −03:00 | 118/118; falha do planejamento tratada |
+| [20261226-205024528-6be99609](../evidencias/resumos/20261226-205024528-6be99609.json) | 20:50:24.528 −03:00 | 119 casos, 118 aprovados e um falho; FILA-029 reproduz interpretação de erro como versão |
+| [20261226-205150495-325110bb](../evidencias/resumos/20261226-205150495-325110bb.json) | 20:51:50.495 −03:00 | **120/120**, zero falhos, pendentes ou ignorados; fontes finais conferidas |
+
+Runner seguro, Windows PowerShell 5.1.26100.9818, Pester 3.4.0 local, 64 bits. São 43 QA, 38 PRJ, 30 FILA e nove MEN. Menu testado em funções com chamada dos scripts bloqueada; fila e npm continuam instrumentados. Todas as execuções preservaram hashes de produção. XML/JSON e contagens conferidos; originais intactos e ignorados; derivados revisados. Commit de origem null: fontes não commitadas identificadas por SHA256. Aprovação anterior não é transferida para um hash posterior. Aviso PRJ-017 de IO fictícia esperado.
+
+DEF-015 identificado por inspeção da seleção; DEF-016 reproduzido por exceções controladas; DEF-017 surgiu na leitura real e teve regressão isolada. Documentados origem e limites de cada conclusão. Acrescentados estratégia, portfólio, roteiro após formatação e relatório de entrega, sem exercícios resolvidos.
+
+### Diagnóstico real somente de leitura
+
+Registros [inicial](../evidencias/resumos/20261226-diagnostico-leitura.json) e [após correção](../evidencias/resumos/20261226-diagnostico-leitura-apos-correcao.json), REAL_CONTROLADO limitado a leitura e versões opcionais, sem WinGet executado nem projeto do aluno. Git respondeu 2.56.0.windows.4, Node v26.13.1 e npm 11.20.0. VS Code localizado, mas launcher retornou erro na sandbox; inicialmente aceito como versão, depois inconclusivo após DEF-017. Original inicial intacto; derivado omite saída inválida com sanitização explícita. Hash do script inicial não capturado junto ao original; nenhuma atribuição inventada. A leitura posterior registra hash da fonte final.
+
+WinGet/Python somente localizados. Java/javac/Maven/TypeScript CLI/k6/Docker CLI/mysql/mongosh não localizados no PATH; isso não prova ausência global. Registro e serviços tiveram erros de acesso na sandbox, sem concluir ausência de aplicativos/bancos. Nenhuma instalação, atualização, alteração persistente ou consulta ao projeto externo. NETO-LAB não declarado completamente preparado.
+
+Consulta remota e fetch confirmaram main em 7ed4393 antes da publicação; quatro commits locais anteriores foram revisados especificamente e preservados. A publicação efetiva será confirmada pelo Git. Limites operacionais constam no [relatório de entrega](entrega.md).
+
+
+## Compilador TypeScript e pacote tsc — 01/12/2026
+
+DEF-014: o usuário relatou que `npx.cmd tsc --noEmit` propôs baixar tsc@2.0.4 após preparar estrutura preservando arquivos e sem instalar dependências. O relato não foi reproduzido; não se confirma instalação concluída nem o estado atual do projeto. Esta investigação não consultou ou modificou o projeto externo e não executou npx/tsc/npm reais.
+
+A inspeção e as novas regressões confirmam que o gerador já detectava typescript ausente, separava declaração de instalação e preservava autorizações. Ajustadas somente a mensagem PENDENCIA e a orientação do README gerado para distinguir o compilador fornecido por typescript do pacote tsc. Sem alteração no algoritmo de detecção ou no fluxo de aplicação. PRJ-035 a 038 usam fixtures e mocks: ausência sem declaração com pacote tsc fictício presente; declaração sem instalação e recusa da confirmação npm; manifesto preservado/somente estrutura; typescript presente sem reinstalação. A lista de instalação já rejeita tsc, agora com assertion explícita.
+
+| Execução / resumo | Início São Paulo, 01/12/2026 | Resultado global MOCKADO |
+| --- | --- | --- |
+| [20261201-180619803-9238458d](../evidencias/resumos/20261201-180619803-9238458d.json) | 18:06:19.803 −03:00 | 107 casos, 106 aprovados, um falho (PRJ-035, somente a nova exigência de explicação do pacote correto) |
+| [20261201-180720368-5c7b014e](../evidencias/resumos/20261201-180720368-5c7b014e.json) | 18:07:20.368 −03:00 | **107/107 aprovados**, zero falhos, pendentes ou ignorados |
+
+Runner seguro com Pester local / Windows PowerShell 5.1 em processo filho, sem mudança persistente de política; 43 QA + 38 PRJ + 26 FILA. Produção preservada durante as execuções; XML/JSON, hash do XML e fontes finais conferidos. Originais intactos e ignorados; somente cópias derivadas revisadas, com commit de origem null (fontes da cópia de trabalho, não atribuídas ao HEAD observado `d908d96`). O aviso fictício de IO em PRJ-017 é esperado.
+
+Nenhum teste prova que o compilador funciona no projeto do usuário ou que o npm baixou tsc@2.0.4. Isso permanece RELATADO / NAO_EXECUTADO na reprodução independente. Não houve instalação, alteração de projetos externos, push ou commit neste lote.
+
 ## Correção objetiva do criador Playwright/TypeScript — 01/12/2026
 
 Partida: `main`, árvore limpa, HEAD observado `25244d2`, três commits locais à frente da referência local origin/main. Escopo autorizado: corrigir o gerador, adicionar regressões e criar um commit local, sem push, instalação ou modificação do projeto existente. DEF-012/013 foram registrados inicialmente como relatos com causas não confirmadas no VS Code.

@@ -11,7 +11,7 @@ function Get-QASafeSource {
         'Get-RegistrosInstalacao', 'Get-ConsultaWinGet', 'Get-IndiciosNode',
         'Invoke-VersaoAmbienteProjeto', 'Invoke-DependenciasProjeto', 'New-PastaProjeto',
         'Write-ArquivoProjeto', 'Confirm-AcaoProjeto', 'Confirm-AcaoFila',
-        'Invoke-PacoteFila', 'Invoke-MetadadosFila', 'Invoke-VersaoFila', 'Invoke-VersaoDiagnostico')
+        'Invoke-PacoteFila', 'Invoke-MetadadosFila', 'Invoke-VersaoFila', 'Invoke-VersaoDiagnostico', 'Invoke-ScriptMenu')
     # Se surgir outra invocacao nativa, falhar fechado antes de carregar funcoes.
     foreach ($command in $ast.FindAll({ param($n)
         $n -is [Management.Automation.Language.CommandAst] -and $n.InvocationOperator -eq 'Ampersand'

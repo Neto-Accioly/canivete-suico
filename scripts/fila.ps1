@@ -70,6 +70,13 @@ function Invoke-PacoteFila {
     catch { [PSCustomObject]@{Codigo=$null;Erro=$_.Exception.Message} }
 }
 
+function Read-VersaoFila {
+    param([object[]]$Linhas, [int]$Codigo, [string]$Comando)
+    $text=($Linhas -join "`n").Trim()
+    $valid=$Codigo -eq 0 -and $text -match '\d+\.\d+' -and $text -notmatch '(?im)^\s*(?:error|erro|fatal|exception)\b'
+    [PSCustomObject]@{Valida=$valid;Versao=$(if ($valid) { $text } else { '' });Codigo=$Codigo;Comando=$Comando}
+}
+
 function Invoke-VersaoFila {
     param([string]$Comando)
     $allowed = @('git.exe','node.exe','npm.cmd','java.exe','javac.exe','mvn.cmd','code.cmd','k6.exe','gh.exe','mongosh.exe','sqlite3.exe')
@@ -84,8 +91,7 @@ function Invoke-VersaoFila {
         $arg = if ($Comando -in @('java.exe','javac.exe','mvn.cmd')) { '-version' } elseif ($Comando -eq 'sqlite3.exe') { '-version' } else { '--version' }
         $lines=@(& $cmd.Source $arg 2>&1)
         $code=$LASTEXITCODE
-        $text=($lines -join "`n").Trim()
-        [PSCustomObject]@{Valida=($code -eq 0 -and $text -match '\d+\.\d+');Versao=$text;Codigo=$code;Comando=$Comando}
+        Read-VersaoFila $lines $code $Comando
     }
     catch { [PSCustomObject]@{Valida=$false;Versao='';Codigo=$null;Comando=$Comando} }
     finally { $env:PATH=$pathAntes }
@@ -115,9 +121,23 @@ function Invoke-FilaPreparacao {
     $records=@(); $plans=@()
     # Plano completo antes da primeira confirmacao ou mutacao.
     foreach ($item in $ordered) {
+        try {
         $p=Get-PlanoFilaAtual $item $WinGet
         $plans += $p
         Write-Host "$($item.nome) | $($p.Plano.Acao) | instalada: $($p.Estado.Instalada) | disponivel: $($p.Estado.Disponivel) | $($item.metodo_instalacao) / winget | $($p.Plano.Motivo)"
+        }
+        catch {
+            $reason=$_.Exception.Message
+            $records=@(foreach ($selected in $ordered) {
+                $failed=$selected.nome -ceq $item.nome
+                [PSCustomObject]@{
+                    Nome=$selected.nome;Id=$selected.winget_id
+                    Status=$(if ($failed) { 'INTERROMPIDO' } else { 'NAO_EXECUTADO' })
+                    Detalhe=$(if ($failed) { $reason } else { 'Plano completo indisponivel; nenhuma instalacao iniciada.' })
+                }
+            })
+            return [PSCustomObject]@{Codigo=2;Ferramentas=$records;Modo=$Modo;Simulacao=(-not $Autorizado)}
+        }
     }
     $stop=$false; $exitCode=0; $index=0
     foreach ($plan in $plans) {

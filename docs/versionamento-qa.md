@@ -1,4 +1,38 @@
-﻿# Lote de correção de tipagem Playwright — 01/12/2026
+﻿# Encerramento experimental — 26/12/2026
+
+Autorização atual: commits e push dos ajustes revisados/validados. Preservado o lote anterior DEF-014, agora revisado com a conclusão. Nenhuma instalação ou alteração do projeto do aluno. Branch main; remoto confirmado por consulta e fetch em 7ed4393. Os quatro commits anteriores 94ad7a2, 06d6ba5, 25244d2 e d908d96 foram revisados especificamente: catálogo/ordem/métodos, integração da fila, diagnóstico, gerador, barreiras/worker e registros de evidência. Sem trabalho estranho ao projeto ou reescrita de histórico.
+
+Validação final: 20261226-205150495-325110bb, **120/120 MOCKADO**. Fontes finais, XML/JSON e hashes conferidos; originais intactos e ignorados; derivados com commit de origem null. DEF-016/017 possuem execuções reprovadas preservadas e regressão aprovada; DEF-015 identificado por inspeção com regressões do menu.
+
+Lista explícita do lote atual para revisão do índice:
+
+- Produção: scripts/canivete.ps1, scripts/criar-projeto.ps1, scripts/fila.ps1, scripts/verificar.ps1.
+- QA: scripts/testar.ps1, tests/CriarProjeto.Tests.ps1, tests/Fila.Tests.ps1, tests/Menu.Tests.ps1, tests/TestSupport.ps1.
+- Documentação: README.md, docs/criar-projeto.md, docs/defeitos.md, docs/guia-usuario.md, docs/historico-execucoes.md, docs/plano-testes.md, docs/qa.md, docs/versionamento-qa.md, docs/estrategia-testes.md, docs/portfolio.md, docs/pos-formatacao.md, docs/entrega.md, docs/encerramento.md, evidencias/resumos/README.md.
+- Derivados anteriores pendentes: evidencias/resumos/20261201-180619803-9238458d.json e evidencias/resumos/20261201-180720368-5c7b014e.json.
+- Derivados de hoje: evidencias/resumos/20261226-203300872-d7eb80e5.json, evidencias/resumos/20261226-203708274-587cf564.json, evidencias/resumos/20261226-204552805-713221ce.json, evidencias/resumos/20261226-204832195-6382eeaf.json, evidencias/resumos/20261226-205024528-6be99609.json, evidencias/resumos/20261226-205150495-325110bb.json, evidencias/resumos/20261226-diagnostico-leitura.json e evidencias/resumos/20261226-diagnostico-leitura-apos-correcao.json.
+
+Não adicionar brutos ou ignorados. Conferir índice exato, dados locais nos derivados e links relativos antes do commit; push normal, sem force, após revisão. Cenários operacionais não realizados permanecem NAO_EXECUTADO, sem obrigação futura. Não publicar mocks como certificação de instalações.
+
+## Histórico de preparação
+
+# Investigação DEF-014 — 01/12/2026
+
+Lote restrito à detecção/orientação de typescript ausente. A detecção e as autorizações existentes foram confirmadas, sem reescrita; a mensagem e o README gerado passam a distinguir typescript do pacote tsc. Partida limpa no HEAD observado `d908d96`. Nenhuma instalação, consulta/modificação ao projeto externo ou push. Não foi criado commit neste lote.
+
+Validação final `20261201-180720368-5c7b014e`: **107/107, MOCKADO**, após primeira execução de 107 casos com um falho na explicação do pacote correto. XML/JSON e hashes finais conferidos; originais preservados e ignorados. Cópias derivadas com commit de origem null, sem atribuição ao HEAD.
+
+Lista explícita para eventual revisão de versionamento:
+
+- `scripts/criar-projeto.ps1`, `scripts/testar.ps1`, `tests/CriarProjeto.Tests.ps1`.
+- `docs/criar-projeto.md`, `docs/defeitos.md`, `docs/plano-testes.md`, `docs/historico-execucoes.md`, `docs/versionamento-qa.md`.
+- `evidencias/resumos/20261201-180619803-9238458d.json`, `evidencias/resumos/20261201-180720368-5c7b014e.json`.
+
+Não adicionar brutos, arquivos ignorados ou trabalho anterior já commitado. Os testes com tsc@2.0.4 usam metadados fictícios, não evidência de instalação ou download. Preservar a distinção entre relato externo e regressão MOCKADO.
+
+## Histórico das revisões anteriores
+
+# Lote de correção de tipagem Playwright — 01/12/2026
 
 Autorização específica para correção pequena, regressões seguras e um commit local; sem instalações, alterações no projeto existente ou push. Partida limpa no HEAD observado `25244d2`. O trabalho anterior já estava commitado e não é incluído novamente neste lote.
 

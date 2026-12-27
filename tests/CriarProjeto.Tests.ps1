@@ -176,6 +176,89 @@ Describe 'Estrutura didatica e caminhos controlados' {
     }
 }
 
+Import-QAFunctions (Join-Path $repo 'scripts\criar-projeto.ps1') 'QaProjetoTypeScript'
+Describe 'Compilador TypeScript ausente e autorizacao separada' {
+    BeforeEach {
+        Mock Write-Host {} -ModuleName QaProjetoTypeScript
+        Mock Get-AmbienteProjeto { [PSCustomObject]@{Node='fixture/node.exe';Npm='fixture/npm.cmd';PodeInstalar=$true} } -ModuleName QaProjetoTypeScript
+        Mock Get-NavegadoresProjeto { [PSCustomObject]@{Cache='fixture';Diretorios=@();Nota='Fixture'} } -ModuleName QaProjetoTypeScript
+        Mock Confirm-AcaoProjeto {$false} -ModuleName QaProjetoTypeScript
+        Mock New-PastaProjeto {} -ModuleName QaProjetoTypeScript
+        Mock Write-ArquivoProjeto {} -ModuleName QaProjetoTypeScript
+        Mock Show-DiffProjeto {} -ModuleName QaProjetoTypeScript
+        Mock Invoke-DependenciasProjeto { throw 'npm nao autorizado neste cenario' } -ModuleName QaProjetoTypeScript
+        $root=Join-Path $TestDrive 'compiler'
+        [void][IO.Directory]::CreateDirectory($root)
+        [IO.File]::WriteAllText((Join-Path $root 'package.json'),'{"type":"commonjs","devDependencies":{"@playwright/test":"^1.65.1","@types/node":"^26.0.0"}}')
+        foreach($name in @('@playwright/test','@types/node')) {
+            $dir=Join-Path $root ('node_modules\'+$name.Replace('/','\'))
+            [void][IO.Directory]::CreateDirectory($dir)
+            [IO.File]::WriteAllText((Join-Path $dir 'package.json'),('{"name":"'+$name+'","version":"1.0.0"}'))
+        }
+    }
+    It 'PRJ-035 pacote tsc ficticio nao substitui typescript ausente nem e recomendado' {
+        $dir=Join-Path $root 'node_modules\tsc'
+        [void][IO.Directory]::CreateDirectory($dir)
+        [IO.File]::WriteAllText((Join-Path $dir 'package.json'),'{"name":"tsc","version":"2.0.4"}')
+        $before=(Get-FileHash (Join-Path $root 'package.json')).Hash
+        $p=QaProjetoTypeScript\Get-PlanoProjeto 'compiler' $root
+        $missing=@($p.Dependencias | Where-Object {-not $_.Instalada})
+        $missing.Count | Should Be 1
+        $missing[0].Nome | Should Be 'typescript'
+        $missing[0].Declarada | Should Be ''
+        QaProjetoTypeScript\Show-PlanoProjeto $p
+        Assert-MockCalled Write-Host -ModuleName QaProjetoTypeScript -Scope It -Times 1 -Exactly -ParameterFilter {$Object -like 'PENDENCIA: typescript *pacote typescript*'}
+        $arguments=@(QaProjetoTypeScript\Get-ArgumentosNpmProjeto $missing)
+        $arguments[-1] | Should Be 'typescript'
+        ($arguments -contains 'tsc') | Should Be $false
+        { QaProjetoTypeScript\Get-ArgumentosNpmProjeto @([PSCustomObject]@{Nome='tsc';Declarada='2.0.4'}) } | Should Throw 'Dependencia nao autorizada'
+        (QaProjetoTypeScript\Invoke-PreparacaoProjeto $p).Status | Should Be 'SIMULACAO'
+        (Get-FileHash (Join-Path $root 'package.json')).Hash | Should Be $before
+        Assert-MockCalled Invoke-DependenciasProjeto -ModuleName QaProjetoTypeScript -Scope It -Times 0 -Exactly
+    }
+    It 'PRJ-036 typescript declarado mas ausente exige confirmacao npm que pode ser recusada' {
+        [IO.File]::WriteAllText((Join-Path $root 'package.json'),'{"devDependencies":{"typescript":"^5.0.0"}}')
+        $p=QaProjetoTypeScript\Get-PlanoProjeto 'compiler' $root
+        foreach($item in $p.Itens) { $item.Acao='MANTER' }
+        $missing=@($p.Dependencias | Where-Object {-not $_.Instalada})
+        $missing[0].Nome | Should Be 'typescript'
+        $missing[0].Declarada | Should Be '^5.0.0'
+        @(QaProjetoTypeScript\Get-ArgumentosNpmProjeto $missing)[-1] | Should Be 'typescript@^5.0.0'
+        (QaProjetoTypeScript\Invoke-PreparacaoProjeto $p $true).Status | Should Match 'DEPENDENCIAS_CANCELADAS'
+        Assert-MockCalled Confirm-AcaoProjeto -ModuleName QaProjetoTypeScript -Scope It -Times 1 -Exactly -ParameterFilter {$Frase -eq 'INSTALAR DEPENDENCIAS compiler'}
+        Assert-MockCalled Invoke-DependenciasProjeto -ModuleName QaProjetoTypeScript -Scope It -Times 0 -Exactly
+        Assert-MockCalled Write-ArquivoProjeto -ModuleName QaProjetoTypeScript -Scope It -Times 0 -Exactly
+    }
+    It 'PRJ-037 manifesto preservado ou somente estrutura nao instala compilador ausente' {
+        $manifest=Join-Path $root 'package.json'
+        $before=(Get-FileHash $manifest).Hash
+        $p=QaProjetoTypeScript\Get-PlanoProjeto 'compiler' $root
+        QaProjetoTypeScript\Show-PlanoProjeto $p
+        $p.Itens=@($p.Itens | Where-Object Relativo -eq 'package.json')
+        Mock Confirm-AcaoProjeto {$true} -ModuleName QaProjetoTypeScript
+        Mock Confirm-AcaoProjeto {$false} -ModuleName QaProjetoTypeScript -ParameterFilter {$Frase -like 'SUBSTITUIR *'}
+        (QaProjetoTypeScript\Invoke-PreparacaoProjeto $p $true).Status | Should Match 'ARQUIVOS_PRESERVADOS'
+        foreach($item in $p.Itens) { $item.Acao='MANTER' }
+        (QaProjetoTypeScript\Invoke-PreparacaoProjeto $p $true $true).Status | Should Match 'DEPENDENCIAS_NAO_SOLICITADAS'
+        (Get-FileHash $manifest).Hash | Should Be $before
+        Assert-MockCalled Confirm-AcaoProjeto -ModuleName QaProjetoTypeScript -Scope It -Times 0 -Exactly -ParameterFilter {$Frase -like 'INSTALAR DEPENDENCIAS *'}
+        Assert-MockCalled Invoke-DependenciasProjeto -ModuleName QaProjetoTypeScript -Scope It -Times 0 -Exactly
+        Assert-MockCalled Write-ArquivoProjeto -ModuleName QaProjetoTypeScript -Scope It -Times 0 -Exactly
+    }
+    It 'PRJ-038 typescript local presente nao gera pendencia nem reinstalacao' {
+        $dir=Join-Path $root 'node_modules\typescript'
+        [void][IO.Directory]::CreateDirectory($dir)
+        [IO.File]::WriteAllText((Join-Path $dir 'package.json'),'{"name":"typescript","version":"5.0.0"}')
+        $p=QaProjetoTypeScript\Get-PlanoProjeto 'compiler' $root
+        ($p.Dependencias | Where-Object Nome -eq 'typescript').Instalada | Should Be $true
+        QaProjetoTypeScript\Show-PlanoProjeto $p
+        foreach($item in $p.Itens) { $item.Acao='MANTER' }
+        (QaProjetoTypeScript\Invoke-PreparacaoProjeto $p $true).Status | Should Match 'DEPENDENCIAS_JA_PRESENTES'
+        Assert-MockCalled Write-Host -ModuleName QaProjetoTypeScript -Scope It -Times 0 -Exactly -ParameterFilter {$Object -like 'PENDENCIA: typescript *'}
+        Assert-MockCalled Invoke-DependenciasProjeto -ModuleName QaProjetoTypeScript -Scope It -Times 0 -Exactly
+    }
+}
+
 Describe 'Autorizacoes e falhas com IO e npm falsos' {
     BeforeEach {
         Mock Write-Host { } -ModuleName QaProjeto

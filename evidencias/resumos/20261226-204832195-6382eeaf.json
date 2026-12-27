@@ -1,0 +1,1009 @@
+{
+  "execucao": "20261226-204832195-6382eeaf",
+  "inicio_utc": "2026-12-26T20:48:32.1955658-03:00",
+  "inicio_sao_paulo": "2026-12-26T20:48:32.1955658-03:00",
+  "duracao_segundos": 35.461,
+  "ambiente": {
+    "powershell": "5.1.26100.9818",
+    "pester": "3.4.0",
+    "windows_runtime": "10.0.26300.0",
+    "processo_bits": 64
+  },
+  "tipo_execucao": "MOCKADO",
+  "tipo": "Execucao isolada: mocks nas operacoes externas, analise estatica e leitura controlada de arquivos; nenhuma instalacao real",
+  "resultado": "APROVADO",
+  "total": 118,
+  "aprovados": 118,
+  "falhos": 0,
+  "ignorados": 0,
+  "pendentes": 0,
+  "producao_preservada": true,
+  "arquivos_sha256": {
+    "scripts/instalar.ps1": "17CFCFA3B75ACA271947A1634E69FC007BF8CCC52E72FFEEFBA9FE738AECF63E",
+    "scripts/verificar.ps1": "C3BC52D97384C2962FDFAD378E3305E892D4C0BCE755FE7D2E3EFF199EEA8AB1",
+    "scripts/criar-projeto.ps1": "13CADD47751D1BFFF77424EE9212C67B4D31277959FE8D8194C76C8D6A609668",
+    "scripts/fila.ps1": "602E77701C6457EC65CE3DB77E68AE89B78A55ABE64B13FB9DB33C21B5B44EEA",
+    "scripts/canivete.ps1": "3AA217A18FB4FBD5DC5C0BEB3928D3F0AAC8D0A4479998E66C43C60BFA13312D",
+    "config/ferramentas.json": "3006B559CBD0280D97B6366F504C732054D1A6668F256F41444B51CFBB966435",
+    "scripts/testar.ps1": "A2DA279E367B506C660EA1B282FD129C63BDA256E8BDAEBF929BBFD6A9B59EB9",
+    "tests/QA.Tests.ps1": "E31684336EF77B2CCB1A0693E1365ADA0455880CF494EF765D85F4D4705DA78D",
+    "tests/CriarProjeto.Tests.ps1": "E6E5D6306F1D539902B91FF7229508BE8A2D7FA67B2843CEDF5F2812654FA68C",
+    "tests/Fila.Tests.ps1": "24D93F9DE54FF25EA8CDA273F949538F2D631C8D54AB2F1D1E91F578217E768E",
+    "tests/Menu.Tests.ps1": "243E7724648AD0975CB9DFBC9093E2DD0FDA72B19A35F551F0B145F3FF1628C8",
+    "tests/TestSupport.ps1": "1AA7B96E88D2848086FF0DCD9D54058AB8799180C46EC13647B1464A3BC02B3A",
+    "tests/Invoke-SafeScenario.ps1": "E66A2BB9239D89CCBB4230F7F7A0E9CDB893BEE48B289A426232847D3F6AB5EF",
+    "tests/fixtures/projeto-playwright/package.json": "9E429C47068193AC27AE18874E1DBF289044559E864BDDEDA8C7F8F493D2C8F4"
+  },
+  "nunit_sha256": "3E758B12772B9E855591C3DC61FDE26FE0F52F8409ED1536B2A3C542278107BD",
+  "casos": [
+    {
+      "caso": "QA-001 scripts e testes possuem sintaxe PowerShell valida",
+      "resultado": "Passed",
+      "tecnicas": [
+        "ANALISE_ESTATICA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "QA-002 barreira nativa rejeita instalar consultar e executar versoes sem mock",
+      "resultado": "Passed",
+      "tecnicas": [
+        "BARREIRA_SEGURANCA"
+      ]
+    },
+    {
+      "caso": "QA-003 chamada install e fixa sem upgrade forca silencio ou aceite automatico",
+      "resultado": "Passed",
+      "tecnicas": [
+        "ANALISE_ESTATICA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "QA-004 upgrade nao recebe ID query all ou force",
+      "resultado": "Passed",
+      "tecnicas": [
+        "ANALISE_ESTATICA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "QA-005 catalogo real tem 25 nomes unicos e nove IDs null",
+      "resultado": "Passed",
+      "tecnicas": [
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "QA-006 Read-Catalogo aceita fixture com ID null",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "QA-007 catalogo inexistente ou JSON invalido e rejeitado",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "QA-008 campo ausente e nome duplicado sao rejeitados",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "QA-009 selecao individual array CSV espacos e duplicatas",
+      "resultado": "Passed",
+      "tecnicas": [
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "QA-010 nomes desconhecidos e elementos vazios sao rejeitados",
+      "resultado": "Passed",
+      "tecnicas": [
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "QA-011 Todas preserva os 25 itens",
+      "resultado": "Passed",
+      "tecnicas": [
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "QA-012 perfil essencial seleciona somente cinco membros",
+      "resultado": "Passed",
+      "tecnicas": [
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "QA-013 perfil apis-bancos seleciona somente treze membros",
+      "resultado": "Passed",
+      "tecnicas": [
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "QA-014 perfil avancado seleciona somente quinze membros",
+      "resultado": "Passed",
+      "tecnicas": [
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "QA-015 perfil desconhecido e referencia invalida sao rejeitados",
+      "resultado": "Passed",
+      "tecnicas": [
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "QA-016 tabelas com um espaco sao interpretadas pelo ID exato",
+      "resultado": "Passed",
+      "tecnicas": [
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "QA-017 versao instalada e atualizacao disponivel geram ATUALIZAR",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "QA-018 lista completa sem atualizacao do ID gera MANTER",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "QA-019 consulta falha versao desconhecida e fonte indisponivel geram REVISAR",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "QA-020 ausencia sem evidencia local gera INSTALAR e conflito local gera REVISAR",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "QA-021 atualizacoes de Java MySQL e MongoDB exigem revisao manual",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "QA-022 bibliotecas npm Maven e modulo PowerShell nao consultam WinGet",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "QA-023 WindowsApps isolado nao confirma instalacao",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "QA-024 VS Code do usuario e localizado por metadados e caminho padrao",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "QA-025 selecao mista e IDs nao autorizados sao bloqueados integralmente",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "QA-026 Node existente ou inconclusivo bloqueia antes da confirmacao",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "QA-027 cancelamento nao chama instalador nem verificacao",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "QA-028 sucesso exige confirmacao duas revalidacoes e verificacao",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "QA-029 falha do instalador nao e mascarada por verificacao positiva",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "QA-030 retorno zero sem verificacao completa gera pendencia",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "QA-031 reinicio necessario permanece pendente",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "QA-032 mudanca apos confirmacao bloqueia instalacao",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "QA-033 node npm e inventario sao verificados e PATH restaurado",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "AMBIENTE_PROCESSO_TEMPORARIO"
+      ]
+    },
+    {
+      "caso": "QA-034 versoes divergentes impedem sucesso",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "AMBIENTE_PROCESSO_TEMPORARIO"
+      ]
+    },
+    {
+      "caso": "QA-035 excecao restaura PATH",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "AMBIENTE_PROCESSO_TEMPORARIO"
+      ]
+    },
+    {
+      "caso": "QA-036 projeto nao informado e caminho inexistente tem status distintos",
+      "resultado": "Passed",
+      "tecnicas": [
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "QA-037 dependencias Node sao declaracoes sem executar npm",
+      "resultado": "Passed",
+      "tecnicas": [
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "QA-038 Java apresenta indicios textuais sem executar Maven",
+      "resultado": "Passed",
+      "tecnicas": [
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "QA-039 single multiple array Todas e interativo preservados",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "PROCESSO_FILHO_INSTRUMENTADO",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "QA-040 tres perfis exibem nome e contagem correta",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "PROCESSO_FILHO_INSTRUMENTADO",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "QA-041 seletores conflitantes perfil e ferramenta invalidos retornam erro",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "PROCESSO_FILHO_INSTRUMENTADO",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "QA-042 Aplicar instrumentado retorna sucesso cancelamento falha ou pendencia",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "PROCESSO_FILHO_INSTRUMENTADO",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "QA-043 Aplicar misto existente ou inconclusivo nao chama instalador falso",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "PROCESSO_FILHO_INSTRUMENTADO",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "PRJ-001 nomes e destinos invalidos sao rejeitados",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-002 junctions sao rejeitadas sem criar links reais",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-003 somente sete arquivos basicos sem exercicios sao propostos",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-004 package existente preserva metadados dependencias e script do aluno",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-005 segunda execucao nao duplica arquivos nem muda plano igual",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-006 manifestos invalidos e colisoes arquivo-pasta bloqueiam",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-007 Playwright instalado e detectado por leitura sem npm",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-008 IO e npm permanecem bloqueados sem mock",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-009 guardas de escrita protegem arquivo novo e alterado apos diff",
+      "resultado": "Passed",
+      "tecnicas": [
+        "ANALISE_ESTATICA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "PRJ-010 comandos nao inicializam Git nem instalam browsers e ignoram lifecycle",
+      "resultado": "Passed",
+      "tecnicas": [
+        "ANALISE_ESTATICA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "PRJ-021 destino final existente nao duplica Nome e detecta projeto correto",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-022 projeto novo usa Destino exato e Nome somente como metadado",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-023 relativos usam localizacao PowerShell e equivalem ao absoluto",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-024 caminhos ambiguos provedores ADS e raiz de disco sao rejeitados",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-031 template usa par Node16 sem node10 e preserva tipo do manifesto existente",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-032 recomenda tipos Node e TypeScript ausentes mesmo declarados sem instalar",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-033 tipos Node instalados localmente nao sao recomendados como ausentes",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-035 pacote tsc ficticio nao substitui typescript ausente nem e recomendado",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-036 typescript declarado mas ausente exige confirmacao npm que pode ser recusada",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-037 manifesto preservado ou somente estrutura nao instala compilador ausente",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-038 typescript local presente nao gera pendencia nem reinstalacao",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-011 simulacao nunca confirma escreve ou instala",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "PRJ-012 cancelamento da estrutura impede qualquer escrita ou npm",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "PRJ-013 criacao autorizada nao reinstala dependencia presente",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "PRJ-014 dependencia exige autorizacao separada e pode ser cancelada",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "PRJ-015 recusar substituicao preserva arquivo e bloqueia npm",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "PRJ-016 aceitar substituicao exige diff e aprovacao individual",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "PRJ-017 falha de escrita interrompe antes de npm",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "PRJ-018 falha npm e reportada sem repeticao",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "PRJ-019 sem Node/npm confirmado cria apenas estrutura e pede revisao",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "PRJ-020 npm zero sem pacotes locais gera verificacao pendente",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK"
+      ]
+    },
+    {
+      "caso": "PRJ-025 relatorio conta criados substituidos mantidos e recusados separadamente",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-026 cancelamento nao atribui criacoes nem preservacoes ficticias",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-027 repeticao mantem arquivos sem contar como criados",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-028 diff semantico ignora formatacao e mostra propriedade adicionada",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-029 diff exibe conteudo final antes de pedir substituicao",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-030 pasta e somente estrutura nunca chamam npm",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "PRJ-034 recusar manifesto e tsconfig existentes preserva hashes e nao instala",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "LEITURA_ESCRITA_FIXTURE_TEMPORARIA"
+      ]
+    },
+    {
+      "caso": "FILA-001 simulacao multipla nunca confirma nem instala",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-002 automatico fixa versao ID fonte e evita upgrade",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-003 interativo usa assistente sem parametro silent",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-004 fila aguarda verificacao antes da proxima instalacao",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-005 cancelamento interrompe sem instalar",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-006 falha de download permissao ou cancelamento nativo interrompe fila",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-007 reinicio necessario interrompe sem reiniciar",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-008 programa sem funcionar impede proximo item",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-009 retomada reconsulta instalado e nao reinstala nem atualiza",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-010 ausencia inconclusiva bloqueia antes da confirmacao",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-011 servidor dependencias e ID adulterado sao bloqueados",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-012 metadados indisponiveis nao aceitam termos nem instalam",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-013 mudanca depois de autorizar bloqueia mutacao",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-014 barreiras rejeitam chamadas nativas e confirmacao sem mock",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-019 entrada principal integra fila com fontes instrumentadas no worker",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "PROCESSO_FILHO_INSTRUMENTADO",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-020 WinGet indisponivel bloqueia antes de qualquer mutacao",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-021 codigos WinGet de reinicio interrompem e preservam restantes",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-025 conclusao nao herda codigo nativo de consulta anterior no menu",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "PROCESSO_FILHO_INSTRUMENTADO",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-027 falha no plano completo relata todos sem confirmar nem instalar",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-028 erro no segundo plano impede aplicar inclusive o primeiro",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-026 metadados reconhecem Version e Versao acentuada no PowerShell 5.1",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-015 comando com versao valida confirma CLI",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-016 versao com falha nao confirma CLI",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-017 GUI sem verificacao funcional fica pendente",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-018 JDK de outra linha nao confirma requisito 21",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-022 diagnostico padrao nao executa versoes",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-023 versoes opcionais distinguem resposta de funcionalidade completa",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "FILA-024 falha de versao mantem presenca sem afirmar funcionamento",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "MEN-001 selecao CSV e modo sao preservados entre simulacao e aplicacao falsa",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "MEN-002 perfil simula por padrao e recusa nao solicita aplicacao",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "MEN-003 selecao vazia cancela antes de chamar instalador",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "MEN-004 catalogo completo exige selecao T e confirmacao exata",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "MEN-005 simulacao com erro nao oferece aplicacao",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "MEN-006 criacao conserva destino final e omite npm por padrao",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "MEN-007 diagnostico encaminha projeto sem solicitar alteracoes",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "MEN-008 modo invalido bloqueia antes de chamar scripts",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    },
+    {
+      "caso": "MEN-009 barreira impede execucao de scripts reais sem mock",
+      "resultado": "Passed",
+      "tecnicas": [
+        "MOCK",
+        "FUNCAO_ISOLADA",
+        "LEITURA_CONTROLADA"
+      ]
+    }
+  ],
+  "limites": [
+    "WinGet/Registro/PATH simulados; nao comprova estado do computador",
+    "Instalacao real nao executada; confirmacao fisica e UI/EULA nao exercitadas",
+    "Worker usa bloco principal instrumentado; nao e execucao direta do instalador",
+    "Pester 3/4; outros ambientes requerem nova validacao"
+  ],
+  "commit_origem": null,
+  "proveniencia": {
+    "tipo": "Copia derivada revisada; originais preservados",
+    "json_original_sha256": "9A26B95C7D9E7DF84F93994192AC7E298814E1E18D48E13E65C9BCF09C33E768",
+    "xml_original_sha256": "3E758B12772B9E855591C3DC61FDE26FE0F52F8409ED1536B2A3C542278107BD",
+    "sanitizacao": "Campos minimos; sem erros, stacktraces, usuario, hostname, PATH, credenciais ou caminhos absolutos",
+    "contexto": "Conclusao tecnica; fontes da copia de trabalho identificadas por SHA256; commit de origem nao comprovado"
+  }
+}

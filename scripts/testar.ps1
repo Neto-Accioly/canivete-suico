@@ -17,6 +17,7 @@ $before = [ordered]@{}
 $runDirectory = $null
 function Get-QATecnicas {
     param([string]$Caso)
+    if ($Caso -match '^MEN-\d{3}\b') { return @('MOCK','FUNCAO_ISOLADA','LEITURA_CONTROLADA') }
     # Tecnica individual nao altera a classificacao global MOCKADO da suite.
     if ($Caso -match '^FILA-(019|025)\b') { return @('MOCK','PROCESSO_FILHO_INSTRUMENTADO','LEITURA_CONTROLADA') }
     if ($Caso -match '^FILA-\d{3}\b') { return @('MOCK','FUNCAO_ISOLADA','LEITURA_CONTROLADA') }
@@ -25,7 +26,7 @@ function Get-QATecnicas {
         if ($id -in @(9,10)) { return @('ANALISE_ESTATICA','LEITURA_CONTROLADA') }
         if ($id -ge 1 -and $id -le 8) { return @('MOCK','LEITURA_ESCRITA_FIXTURE_TEMPORARIA') }
         if ($id -ge 11 -and $id -le 20) { return @('MOCK') }
-        if ($id -ge 21 -and $id -le 34) { return @('MOCK','LEITURA_ESCRITA_FIXTURE_TEMPORARIA') }
+        if ($id -ge 21 -and $id -le 38) { return @('MOCK','LEITURA_ESCRITA_FIXTURE_TEMPORARIA') }
         throw "Caso PRJ nao mapeado: $Caso"
     }
     if ($Caso -notmatch '^QA-(\d{3})\b') { throw "Caso sem ID de classificacao: $Caso" }
@@ -107,7 +108,7 @@ try {
     $runDirectory = Join-Path $repo "evidencias\execucoes\$runId"
     [void](New-Item -ItemType Directory -Path $runDirectory -Force)
     $xmlPath = Join-Path $runDirectory 'pester.nunit.xml'
-    $suites = @((Join-Path $repo 'tests\QA.Tests.ps1'), (Join-Path $repo 'tests\CriarProjeto.Tests.ps1'), (Join-Path $repo 'tests\Fila.Tests.ps1'))
+    $suites = @((Join-Path $repo 'tests\QA.Tests.ps1'), (Join-Path $repo 'tests\CriarProjeto.Tests.ps1'), (Join-Path $repo 'tests\Fila.Tests.ps1'), (Join-Path $repo 'tests\Menu.Tests.ps1'))
     $result = Invoke-Pester -Script $suites -PassThru -Quiet -Strict
     Export-QANUnit $result $xmlPath
     $intact = $true
@@ -117,7 +118,7 @@ try {
     $complete = $result.TotalCount -gt 0 -and $result.FailedCount -eq 0 -and
         $result.SkippedCount -eq 0 -and $result.PendingCount -eq 0 -and $intact
     $hashes = [ordered]@{}
-    foreach ($relative in @($protectedPaths) + @('scripts/testar.ps1', 'tests/QA.Tests.ps1', 'tests/CriarProjeto.Tests.ps1', 'tests/Fila.Tests.ps1', 'tests/TestSupport.ps1', 'tests/Invoke-SafeScenario.ps1', 'tests/fixtures/projeto-playwright/package.json')) {
+    foreach ($relative in @($protectedPaths) + @('scripts/testar.ps1', 'tests/QA.Tests.ps1', 'tests/CriarProjeto.Tests.ps1', 'tests/Fila.Tests.ps1', 'tests/Menu.Tests.ps1', 'tests/TestSupport.ps1', 'tests/Invoke-SafeScenario.ps1', 'tests/fixtures/projeto-playwright/package.json')) {
         $hashes[$relative] = (Get-FileHash (Join-Path $repo $relative) -Algorithm SHA256).Hash
     }
     $cases = @($result.TestResult | ForEach-Object {
@@ -171,5 +172,5 @@ catch {
     exit 2
 }
 finally {
-    Remove-Module QaInstalador, QaDiagnostico, QaProjeto, QaProjetoLink -ErrorAction SilentlyContinue
+    Remove-Module QaInstalador, QaDiagnostico, QaProjeto, QaProjetoLink, QaMenu, QaMenuBarreira -ErrorAction SilentlyContinue
 }

@@ -54,6 +54,13 @@ $comandos = @(
     }
 }
 
+function Read-VersaoDiagnostico {
+    param([object[]]$Linhas, [int]$Codigo)
+    $text=($Linhas -join "`n").Trim()
+    $valid=$Codigo -eq 0 -and $text -match '\d+\.\d+' -and $text -notmatch '(?im)^\s*(?:error|erro|fatal|exception)\b'
+    [PSCustomObject]@{Valida=$valid;Versao=$(if ($valid) { $text } else { '-' })}
+}
+
 function Invoke-VersaoDiagnostico {
     param([string]$Caminho, [string]$Comando)
     if ($Comando -notin @('git','node','npm.cmd','java','javac','mvn.cmd','k6','mongosh','code.cmd')) { throw 'Consulta nao autorizada.' }
@@ -64,8 +71,7 @@ function Invoke-VersaoDiagnostico {
         $arg=if ($Comando -in @('java','javac','mvn.cmd')) {'-version'} else {'--version'}
         $output=@(& $Caminho $arg 2>&1)
         $code=$LASTEXITCODE
-        $text=($output -join "`n").Trim()
-        [PSCustomObject]@{Valida=($code -eq 0 -and $text -match '\d+\.\d+');Versao=$text}
+        Read-VersaoDiagnostico $output $code
     }
     catch { [PSCustomObject]@{Valida=$false;Versao='-'} }
 }

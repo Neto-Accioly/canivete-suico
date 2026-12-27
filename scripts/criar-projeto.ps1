@@ -186,6 +186,8 @@ O Canivete prepara o ambiente; voce escreve seus testes.
 As dependencias sao locais ao projeto. Sua instalacao exige autorizacao separada.
 O tsconfig proposto usa Node16/Node16 e requer TypeScript >= 4.7.
 types: [node] requer @types/node acessivel; criar arquivos nao instala tipagem.
+O compilador tsc vem do pacote typescript, nao do pacote tsc.
+Sem TypeScript local, npx tsc pode propor baixar outro pacote; nao o use para detectar o compilador.
 Se preservar o manifesto ou pular npm, revise as pendencias antes de usar typecheck.
 Nao foi instalado navegador automaticamente. Um cache encontrado nao comprova compatibilidade.
 Depois de escrever seus testes e preparar dependencias, os scripts test:e2e e typecheck podem ser usados.
@@ -259,7 +261,7 @@ function Show-PlanoProjeto {
         if (-not $dep.Instalada) {
             $nota = switch ($dep.Nome) {
                 '@types/node' { 'types: [node] exige tipos Node acessiveis; revise a versao compativel com Node e TypeScript.' }
-                'typescript' { 'O template Node16/Node16 requer TypeScript >= 4.7; confirme tambem a versao selecionada no VS Code.' }
+                'typescript' { 'O compilador tsc vem do pacote typescript, nao do pacote tsc. Sem ele, npx tsc pode propor baixar outro pacote. O template Node16/Node16 requer TypeScript >= 4.7; confirme tambem a versao selecionada no VS Code.' }
                 default { 'Revise a dependencia local e sua compatibilidade com o projeto.' }
             }
             Write-Host "PENDENCIA: $($dep.Nome) nao localizado localmente. $nota Recomenda-se preparar a dependencia com versao revisada e autorizacao separada; preservar arquivos ou pular npm nao a instala."

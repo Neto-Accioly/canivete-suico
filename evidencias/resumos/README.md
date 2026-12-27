@@ -1,5 +1,7 @@
 # Resumos revisados
 
+Conclusão de 26/12/2026: seis execuções MOCKADO preservam baseline, ampliação do menu, duas regressões reprovadas e correções. A final `20261226-205150495-325110bb.json` registra **120/120**, fontes SHA256 conferidas e commit de origem null. Ver [histórico](../../docs/historico-execucoes.md). Os dois derivados `20261226-diagnostico-leitura*.json` são REAL_CONTROLADO apenas de leitura, separados da suíte; o inicial teve uma saída de erro aceita como versão (DEF-017), omitida na cópia com ressalva explícita. Originais não foram editados. Os dois resumos de 01/12 às 18h registram DEF-014 e continuam históricos.
+
 `20261201-170922310-f390a44d.json` registra a nova validação para commits locais: **99/99 aprovados, MOCKADO**, fontes da cópia de trabalho com SHA256 conferido e commit de origem null. XML/JSON originais permanecem inalterados e ignorados; somente a cópia derivada revisada é candidata a versionamento. Não houve instalação real.
 
 Atualização de 18/11/2026: seis resumos derivados da suíte documentam a tentativa inicial com cinco falhas do harness e as execuções ampliadas seguintes. A última, `20261118-174802926-781dd9f5`, aprovou 99/99 casos MOCKADO. Cada cópia registra hashes dos originais e commit de origem null. Os JSON/XML originais permanecem locais, ignorados e inalterados. Os resultados históricos de 43/67 testes abaixo não são reclassificados nem transferidos a fontes novas.
